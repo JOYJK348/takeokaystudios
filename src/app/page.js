@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 import {
   Camera,
@@ -262,9 +263,15 @@ export default function Home() {
       <section className="about-section" id="about">
         <Reveal direction="left">
           <div className="about-image">
-            <img
+            <Image
               src="/images/wedding/about-wedding.webp"
               alt="Wedding photography by TakeOkay Studios"
+              width={900}
+              height={600}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              quality={80}
+              priority
+              decoding="async"
             />
 
             <span className="image-caption">
@@ -332,9 +339,15 @@ export default function Home() {
 
           <div className="gallery-grid">
             <div className="gallery-item">
-              <img
+              <Image
                 src="/images/wedding/wedding-1.webp"
                 alt="Wedding photography"
+                width={700}
+                height={900}
+                sizes="(max-width: 768px) 100vw, 33vw"
+                quality={80}
+                loading="eager"
+                decoding="async"
               />
               <div className="gallery-overlay">
                 <span>01</span>
@@ -343,9 +356,15 @@ export default function Home() {
             </div>
 
             <div className="gallery-item">
-              <img
+              <Image
                 src="/images/wedding/wedding-2.webp"
                 alt="Candid wedding photography"
+                width={700}
+                height={900}
+                sizes="(max-width: 768px) 100vw, 33vw"
+                quality={80}
+                loading="eager"
+                decoding="async"
               />
               <div className="gallery-overlay">
                 <span>02</span>
@@ -354,9 +373,15 @@ export default function Home() {
             </div>
 
             <div className="gallery-item">
-              <img
+              <Image
                 src="/images/wedding/wedding-3.webp"
                 alt="Wedding couple photography"
+                width={700}
+                height={900}
+                sizes="(max-width: 768px) 100vw, 33vw"
+                quality={80}
+                loading="eager"
+                decoding="async"
               />
               <div className="gallery-overlay">
                 <span>03</span>
@@ -385,9 +410,15 @@ export default function Home() {
 
             return (
               <div className="service-card" key={service.title}>
-                <img
+                <Image
                   src={service.image}
                   alt={service.alt}
+                  width={600}
+                  height={400}
+                  sizes="(max-width: 768px) 100vw, 25vw"
+                  quality={80}
+                  loading="eager"
+                  decoding="async"
                   className="service-image"
                 />
 

@@ -976,11 +976,22 @@ h2 em {
   }
 
   .reviews-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+
+  .reviews-grid::-webkit-scrollbar {
+    display: none;
   }
 
   .review-card {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
     padding: 24px;
   }
 }
@@ -1168,31 +1179,52 @@ h2 em {
   }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 768px) {
   .enquiry-overlay {
-    padding: 10px;
+    padding: 12px;
+    align-items: flex-end;
   }
 
   .enquiry-modal {
-    max-height: 95vh;
-    border-radius: 10px;
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 14px 14px 10px 10px;
   }
 
   .enquiry-header {
-    padding: 22px 20px 18px;
+    padding: 20px 18px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
   }
 
   .enquiry-header h2 {
     font-size: 20px;
+    padding-right: 32px;
   }
 
   .enquiry-form {
-    padding: 20px 20px 25px;
-    gap: 16px;
+    padding: 16px 18px 24px;
+    gap: 14px;
+  }
+
+  .enquiry-form input,
+  .enquiry-form select,
+  .enquiry-form textarea {
+    font-size: 16px;
+    padding: 12px 14px;
   }
 
   .enquiry-two-columns {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
+  }
+
+  .enquiry-submit {
+    width: 100%;
+    padding: 14px 18px;
   }
 }
