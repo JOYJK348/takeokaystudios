@@ -23,30 +23,34 @@ const services = [
   {
     icon: Heart,
     title: "Wedding Photography",
-    description: "Beautifully capturing every emotion of your special day.",
+    description:
+      "Premier wedding photography in Aruppukkottai, capturing every sacred ritual and emotion of your special day across Virudhunagar District.",
     image: "/images/services/wedding.webp",
-    alt: "Wedding Photography",
+    alt: "Best wedding photography in Aruppukkottai by Take Okay Studios",
   },
   {
     icon: Sparkles,
     title: "Pre-Wedding Shoots",
-    description: "Creative and romantic stories before your big day.",
+    description:
+      "Creative and romantic pre-wedding shoots in Aruppukkottai and scenic locations across Tamil Nadu before your big day.",
     image: "/images/services/prewedding.webp",
-    alt: "Pre-Wedding Shoots",
+    alt: "Romantic pre-wedding shoots in Aruppukkottai by Take Okay Studios",
   },
   {
     icon: Camera,
     title: "Candid Photography",
-    description: "Real moments, genuine emotions and natural memories.",
+    description:
+      "Authentic candid photography in Aruppukkottai—real moments, genuine emotions, and natural memories crafted to last.",
     image: "/images/services/candid.webp",
-    alt: "Candid Photography",
+    alt: "Candid photography in Aruppukkottai by Take Okay Studios",
   },
   {
     icon: Images,
     title: "Events & Portraits",
-    description: "Professional photography for every special occasion.",
+    description:
+      "Professional events & portraits photography in Aruppukkottai and Virudhunagar District for engagements, receptions, and family milestones.",
     image: "/images/services/events.webp",
-    alt: "Events and Portraits",
+    alt: "Events and portraits photography in Aruppukkottai by Take Okay Studios",
   },
 ];
 
@@ -158,7 +162,7 @@ export default function Home() {
   return (
     <main>
       {/* NAVBAR */}
-      <nav className="navbar">
+      <nav className="navbar" aria-label="Main navigation">
         <a href="#" className="logo">
           <Camera size={20} />
           <span>
@@ -237,9 +241,9 @@ export default function Home() {
           </h1>
 
           <p className="hero-description">
-            Every photograph tells a story.
+            Premier Wedding &amp; Candid Photography in Aruppukkottai and Virudhunagar District.
             <br />
-            Let us make yours unforgettable.
+            Every photograph tells a story—let us make yours unforgettable.
           </p>
 
           <div className="hero-actions">
@@ -265,7 +269,7 @@ export default function Home() {
           <div className="about-image">
             <Image
               src="/images/wedding/about-wedding.webp"
-              alt="Wedding photography by TakeOkay Studios"
+              alt="Best wedding photography in Aruppukkottai by Take Okay Studios"
               width={900}
               height={600}
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -298,15 +302,17 @@ export default function Home() {
             </h2>
 
             <p className="about-description">
-              At TakeOkay Studios, we believe every moment is worth
-              remembering. We capture genuine emotions, beautiful
-              celebrations and unforgettable stories through our lens.
+              At Take Okay Studios in Aruppukkottai, we believe every moment is
+              worth remembering. Serving couples and families across
+              Virudhunagar District, we capture genuine emotions, beautiful
+              celebrations, and unforgettable stories through our lens.
             </p>
 
             <p className="about-description">
-              From traditional weddings to modern candid photography,
-              our goal is to turn your precious moments into memories
-              you can cherish forever.
+              From traditional wedding photography in Aruppukkottai to modern
+              candid photography, pre-wedding shoots, and events &amp; portraits,
+              our goal is to turn your precious moments into memories you can
+              cherish forever.
             </p>
 
             <a href="#services" className="outline-button">
@@ -334,14 +340,14 @@ export default function Home() {
           </h2>
 
           <p className="gallery-description">
-            Every picture holds a beautiful memory.
+            Every picture holds a beautiful memory—crafted by our wedding and candid photographers in Aruppukkottai.
           </p>
 
           <div className="gallery-grid">
             <div className="gallery-item">
               <Image
                 src="/images/wedding/wedding-1.webp"
-                alt="Wedding photography"
+                alt="Traditional wedding photography in Aruppukkottai by Take Okay Studios"
                 width={700}
                 height={900}
                 sizes="(max-width: 768px) 100vw, 33vw"
@@ -358,7 +364,7 @@ export default function Home() {
             <div className="gallery-item">
               <Image
                 src="/images/wedding/wedding-2.webp"
-                alt="Candid wedding photography"
+                alt="Candid wedding photography in Aruppukkottai by Take Okay Studios"
                 width={700}
                 height={900}
                 sizes="(max-width: 768px) 100vw, 33vw"
@@ -375,7 +381,7 @@ export default function Home() {
             <div className="gallery-item">
               <Image
                 src="/images/wedding/wedding-3.webp"
-                alt="Wedding couple photography"
+                alt="Wedding couple portrait in Virudhunagar District by Take Okay Studios"
                 width={700}
                 height={900}
                 sizes="(max-width: 768px) 100vw, 33vw"
@@ -522,7 +528,7 @@ export default function Home() {
         </h2>
 
         <p>
-          Have a special moment coming up? Let's make it unforgettable.
+          Planning a wedding, pre-wedding shoot, or special event in Aruppukkottai or Virudhunagar District? Let's make it unforgettable.
         </p>
 
         <button
@@ -535,7 +541,7 @@ export default function Home() {
 
         <div className="contact-details">
           <span>
-            <MapPin size={14} /> Aruppukkottai, Tamil Nadu
+            <MapPin size={14} /> Aruppukkottai, Virudhunagar District, Tamil Nadu
           </span>
 
           <span>

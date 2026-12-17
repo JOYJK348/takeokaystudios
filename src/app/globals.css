@@ -1181,32 +1181,37 @@ h2 em {
 
 @media (max-width: 768px) {
   .enquiry-overlay {
-    padding: 12px;
+    padding: 10px;
     align-items: flex-end;
   }
 
   .enquiry-modal {
     width: 100%;
     max-width: 100%;
-    max-height: 92dvh;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
+    max-height: 90dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     border-radius: 14px 14px 10px 10px;
   }
 
   .enquiry-header {
-    padding: 20px 18px 14px;
-    position: sticky;
-    top: 0;
-    z-index: 2;
+    flex-shrink: 0;
+    background: #11100d;
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid #29251e;
   }
 
   .enquiry-header h2 {
     font-size: 20px;
-    padding-right: 32px;
+    padding-right: 36px;
   }
 
   .enquiry-form {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     padding: 16px 18px 24px;
     gap: 14px;
   }
