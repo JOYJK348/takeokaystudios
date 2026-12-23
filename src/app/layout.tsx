@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Footer from "./Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -355,12 +356,13 @@ const jsonLd = {
   url: "https://takeokaystudios.com",
   image: "https://takeokaystudios.com/images/hero/hero-main.webp",
   telephone: "+918015973383",
-  email: "takeokaystudios@gmail.com",
+  email: "takeokaystudios.apk@gmail.com",
   priceRange: "₹₹",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Aruppukkottai",
-    addressRegion: "TN",
+    streetAddress: "13/2 East Car Street, Vellaikottai",
+    addressRegion: "Tamil Nadu",
     postalCode: "626101",
     addressCountry: "IN",
   },
@@ -374,8 +376,8 @@ const jsonLd = {
   sameAs: ["https://www.instagram.com/takeokaystudios/"],
   aggregateRating: {
     "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "120",
+    ratingValue: "5.0",
+    reviewCount: "28",
     bestRating: "5",
     worstRating: "1",
   },
@@ -399,7 +401,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">{children}<Footer/></body>
     </html>
   );
 }
