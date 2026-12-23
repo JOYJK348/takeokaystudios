@@ -7,7 +7,7 @@ export const metadata = {
     title: "Pre-Wedding Photography in Aruppukkottai | Take Okay Studios",
     description: "Pre-wedding photography and couple shoots in Aruppukkottai by Take Okay Studios.",
     url: "https://takeokaystudios.com/pre-wedding-photography-aruppukkottai",
-    images: [{ url: "/images/services/pre-wedding.jpg", alt: "Pre-wedding photography by Take Okay Studios" }],
+    images: [{ url: "/images/services/prewedding.webp", alt: "Pre-wedding photography by Take Okay Studios" }],
   },
 };
 
@@ -22,7 +22,7 @@ export default function PreWeddingPhotographyPage() {
         Monday to Saturday between 10:00 AM and 8:00 PM. We are closed on Sundays.
       </p>
       <img
-        src="/images/services/pre-wedding.jpg"
+        src="/images/services/prewedding.webp"
         alt="Pre-wedding photography by Take Okay Studios in Aruppukkottai"
         className="mt-10 w-full rounded-2xl object-cover"
       />
