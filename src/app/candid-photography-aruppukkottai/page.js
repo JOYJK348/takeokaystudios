@@ -7,7 +7,7 @@ export const metadata = {
     title: "Candid Photography in Aruppukkottai | Take Okay Studios",
     description: "Candid wedding and event photography in Aruppukkottai by Take Okay Studios.",
     url: "https://takeokaystudios.com/candid-photography-aruppukkottai",
-    images: [{ url: "/images/services/candid.jpg", alt: "Candid photography by Take Okay Studios" }],
+    images: [{ url: "/images/services/candid.webp", alt: "Candid photography by Take Okay Studios" }],
   },
 };
 
@@ -23,7 +23,7 @@ export default function CandidPhotographyPage() {
         on Sundays.
       </p>
       <img
-        src="/images/services/candid.jpg"
+        src="/images/services/candid.webp"
         alt="Candid photography by Take Okay Studios in Aruppukkottai"
         className="mt-10 w-full rounded-2xl object-cover"
       />
