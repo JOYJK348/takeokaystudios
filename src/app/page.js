@@ -82,7 +82,7 @@ const reviews = [
 ];
 
 const GOOGLE_REVIEWS_URL =
-  "https://www.google.com/search?q=take+okay+studios#lrd=0x3b01310047756dcd:0x2a728b5140365ad1,1";
+  "https://search.google.com/local/writereview?placeid=ChIJzW11RwAxATsR0Vo2QFGLcio";
 
 export default function Home() {
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -541,7 +541,7 @@ export default function Home() {
 
         <div className="contact-details">
           <span>
-            <MapPin size={14} /> Aruppukkottai, Virudhunagar District, Tamil Nadu
+            <MapPin size={14} /> 13/2 East Car Street, Vellaikottai, Aruppukkottai, Tamil Nadu 626101
           </span>
 
           <span>
@@ -549,7 +549,7 @@ export default function Home() {
           </span>
 
           <span>
-            <Clock size={14} /> Mon – Sat · 10 AM – 8 PM
+            <Clock size={14} /> Mon – Sat · 10 AM – 8 PM, Sunday closed
           </span>
         </div>
       </section>
@@ -566,12 +566,12 @@ export default function Home() {
 
         <div className="footer-links">
           <a
-            href="mailto:takeokaystudios@gmail.com"
+            href="mailto:takeokaystudios.apk@gmail.com"
             className="footer-link"
             title="Email us"
           >
             <Mail size={16} />
-            <span>takeokaystudios@gmail.com</span>
+            <span>takeokaystudios.apk@gmail.com</span>
           </a>
 
           <a
@@ -597,7 +597,7 @@ export default function Home() {
               height={18}
               className="social-logo-img"
             />
-            <span>@takeokay.studios</span>
+            <span>@takeokay.studios</span></a><a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noreferrer" className="footer-link" title="Review us on Google"><span>Review us on Google</span>
           </a>
         </div>
 
