@@ -7,7 +7,7 @@ export const metadata = {
     title: "Wedding Photography in Aruppukkottai | Take Okay Studios",
     description: "Wedding photography and videography in Aruppukkottai by Take Okay Studios.",
     url: "https://takeokaystudios.com/wedding-photography-aruppukkottai",
-    images: [{ url: "/images/services/wedding.jpg", alt: "Wedding photography by Take Okay Studios" }],
+    images: [{ url: "/images/services/wedding.webp", alt: "Wedding photography by Take Okay Studios" }],
   },
 };
 
@@ -23,7 +23,7 @@ export default function WeddingPhotographyPage() {
         10:00 AM and 8:00 PM. We are closed on Sundays.
       </p>
       <img
-        src="/images/services/wedding.jpg"
+        src="/images/services/wedding.webp"
         alt="Wedding photography by Take Okay Studios in Aruppukkottai"
         className="mt-10 w-full rounded-2xl object-cover"
       />
