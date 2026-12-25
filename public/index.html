@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="TakeOkay studios Wedding photography and videography in Aruppukkottai. Candid moments, wedding films, pre-wedding and engagement shoots. 500+ weddings since 2021." />
+<link rel="icon" href="data:," />
+<title>TakeOkay studios Wedding photography and videography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0b0a09;--coal:#131110;--gold:#c9a45c;--gold-soft:#e0bd7d;--ivory:#f4ecdc;
+  --muted:#c9bda6;--faint:#9a8d76;--line:rgba(201,164,92,.38);
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.21,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--ivory);font-family:var(--sans);font-weight:300;line-height:1.65;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+::selection{background:var(--gold);color:#141005}
+.silk{background-image:linear-gradient(rgba(8,6,4,.62),rgba(8,6,4,.62)),url(assets/silk.webp);background-size:cover;background-position:center}
+.eyebrow{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-soft);font-weight:500;text-align:center}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
+h2{font-size:clamp(2.9rem,7vw,5.6rem);text-align:center}
+h2 em,h1 em{font-style:italic;color:var(--gold-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:15px 34px;
+  border:1px solid var(--gold);color:var(--ivory);font-family:var(--serif);font-size:.95rem;font-weight:600;
+  letter-spacing:.3em;text-transform:uppercase;background:rgba(10,8,5,.35);
+  transition:background .45s var(--ease),color .45s var(--ease)}
+.btn:hover{background:var(--gold);color:#1a1206}
+.btn-line{display:flex;align-items:center;gap:26px}
+.btn-line::before{content:"";width:92px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(201,164,92,.15))}
+.corners{position:absolute;inset:34px;pointer-events:none}
+.corners i{position:absolute;width:38px;height:38px;border:0 solid var(--gold)}
+.corners i:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}
+.corners i:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
+.corners i:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
+.corners i:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+
+/* ===== intro — lens focus over silk, like the reference ===== */
+.intro{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.intro-brand{position:absolute;top:26px;left:0;right:0;text-align:center;font-size:.7rem;letter-spacing:.55em;text-transform:uppercase;color:var(--ivory)}
+.intro-frame{position:relative;padding:52px 84px;text-align:center}
+.intro-frame .corners{inset:0}
+.intro-frame .corners i{width:20px;height:20px}
+.intro h1{font-size:clamp(2.4rem,7vw,5.4rem);line-height:1.12}
+.intro-progress{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);width:170px;height:1px;background:rgba(244,236,220,.25);overflow:hidden}
+.intro-progress i{display:block;height:100%;background:var(--ivory);transform-origin:left}
+.intro-skip{position:absolute;right:26px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  min-height:48px;padding:12px 6px;font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory)}
+.intro.gone{opacity:0;visibility:hidden;transition:opacity .8s var(--ease),visibility .8s}
+@media(max-width:640px){.intro-frame{padding:40px 30px;margin:0 18px}}
+
+/* ===== hero ===== */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:110px 24px 0;overflow:hidden}
+.hero-brand{position:absolute;top:26px;left:0;right:0;font-size:.7rem;letter-spacing:.55em;text-transform:uppercase}
+.hero .kicker{font-size:.74rem;letter-spacing:.42em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(3.4rem,10vw,8rem);margin:22px 0 18px}
+.hero p.lead{max-width:600px;font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.5rem);color:var(--ivory)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:40px}
+.hero-meta{margin-top:30px;font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.hero-meta b{color:var(--gold-soft);font-weight:500}
+.scroll-hint{margin-top:38px;font-size:.66rem;letter-spacing:.45em;text-transform:uppercase;color:var(--faint)}
+.scroll-hint::after{content:"";display:block;width:1px;height:44px;margin:12px auto 0;background:linear-gradient(var(--gold),transparent)}
+/* curved photo arc under the hero copy */
+.arc{position:relative;width:100%;height:340px;margin-top:26px;perspective:1200px}
+.arc figure{position:absolute;left:50%;bottom:0;width:250px;aspect-ratio:4/5;overflow:hidden;
+  border:1px solid var(--line);background:var(--coal);transition:transform 1.1s var(--ease),opacity 1.1s var(--ease),filter 1.1s var(--ease)}
+.arc img{width:100%;height:100%;object-fit:cover}
+.arc::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:90px;
+  background:linear-gradient(transparent,var(--black));pointer-events:none}
+@media(max-width:640px){.arc{height:250px}.arc figure{width:170px}.hero{padding-top:96px}}
+
+/* ===== who we are — sticky photo left, silk chapters right ===== */
+.about{display:grid;grid-template-columns:1fr 1fr;background:var(--black)}
+.about-photo{position:relative}
+.about-photo .sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.about-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.about-photo .sticky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 72%,rgba(11,10,9,.55))}
+.chapter{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px 11% 90px 12%}
+.chapter .num{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--gold-soft)}
+.chapter .num span{color:var(--muted);font-size:.95rem}
+.chapter h2{text-align:left;font-size:clamp(3rem,6vw,5.2rem);margin:20px 0 30px}
+.chapter p{font-family:var(--serif);font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.5;color:var(--ivory);max-width:560px}
+.chapter p+p{margin-top:22px}
+.chapter .btn-line{margin-top:56px}
+.chapter .stats{display:flex;gap:44px;margin-top:44px;flex-wrap:wrap}
+.chapter .stat b{font-family:var(--serif);font-size:2.6rem;font-weight:600;color:var(--gold-soft);display:block;line-height:1}
+.chapter .stat span{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);display:block;margin-top:8px}
+@media(max-width:900px){
+  .about{grid-template-columns:1fr}
+  .about-photo .sticky{position:relative;height:62svh}
+  .chapter{min-height:0;padding:76px 26px}
+  .corners{inset:18px}
+}
+
+/* ===== gallery — centre frame in colour, neighbours in black & white ===== */
+.gallery{position:relative;padding:120px 0 96px;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(201,164,92,.09),transparent 65%),var(--black)}
+.gallery .arcs{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.gal-stage{position:relative;height:min(560px,118vw);margin-top:64px;--step:236px}
+.gal-slide{position:absolute;left:50%;top:50%;width:min(400px,76vw);aspect-ratio:4/5;overflow:hidden;
+  border:1px solid var(--line);background:var(--coal);cursor:pointer;
+  transition:transform 1.05s var(--ease),opacity 1.05s var(--ease),filter 1.05s var(--ease)}
+.gal-slide img{width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){.gal-stage{--step:47vw;height:104vw}}
+.gal-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:44px;padding:0 16px;flex-wrap:wrap}
+.sq-btn{width:52px;height:52px;border:1px solid var(--gold);color:var(--gold-soft);font-size:1.25rem;line-height:1;
+  display:flex;align-items:center;justify-content:center;transition:background .4s var(--ease),color .4s var(--ease)}
+.sq-btn:hover{background:var(--gold);color:#1a1206}
+.gal-count{font-family:var(--serif);font-size:1.2rem;color:var(--gold-soft);letter-spacing:.14em}
+.gal-count span{color:var(--faint);font-size:1rem}
+.gal-cat{font-size:.74rem;letter-spacing:.38em;text-transform:uppercase;color:var(--ivory)}
+.gal-note{text-align:center;color:var(--faint);font-size:.92rem;margin-top:26px;padding:0 20px}
+.gal-note a{color:var(--gold-soft);border-bottom:1px solid var(--line)}
+
+/* ===== reels ===== */
+.reels{padding:110px 0;background:var(--coal);border-block:1px solid rgba(201,164,92,.18)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.reels p.sub{text-align:center;color:var(--muted);max-width:560px;margin:20px auto 54px;font-family:var(--serif);font-size:1.3rem}
+.reel-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.reel-card{position:relative;display:block;overflow:hidden;border:1px solid var(--line);aspect-ratio:9/16;background:var(--black)}
+.reel-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.reel-card:hover img{transform:scale(1.05)}
+.reel-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.35),transparent 32%,transparent 52%,rgba(11,10,9,.9))}
+.reel-rank{position:absolute;z-index:2;top:12px;left:12px;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold-soft);border:1px solid var(--line);padding:5px 10px;background:rgba(11,10,9,.55)}
+.reel-play{position:absolute;z-index:2;left:50%;top:50%;width:56px;height:56px;border-radius:50%;transform:translate(-50%,-50%);
+  border:1px solid var(--gold);background:rgba(11,10,9,.45);display:flex;align-items:center;justify-content:center}
+.reel-play::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--gold-soft)}
+.reel-meta{position:absolute;z-index:2;left:14px;right:14px;bottom:14px}
+.reel-views{display:block;font-family:var(--serif);font-size:1.5rem;line-height:1}
+.reel-views b{color:var(--gold-soft);font-weight:600}
+.reel-sub{display:block;margin-top:6px;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:1024px){.reel-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.reel-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .reel-card:nth-child(5){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}}
+
+/* ===== reviews — brown card between black & white strips ===== */
+.reviews{position:relative;padding:120px 0 100px;overflow:hidden;
+  background:radial-gradient(ellipse 70% 55% at 50% 18%,rgba(201,164,92,.13),transparent 65%),var(--black)}
+.rev-rating{text-align:center;margin-top:28px;color:var(--muted);font-size:1rem}
+.rev-rating .stars{color:var(--ivory);letter-spacing:.3em;margin-right:14px}
+.rev-rating a{color:var(--ivory);text-decoration:underline;text-underline-offset:4px;margin-left:14px}
+.rev-wrap{position:relative;max-width:1240px;margin:64px auto 0;padding:0 20px}
+.rev-strips{position:absolute;inset:0;display:flex;justify-content:space-between;pointer-events:none}
+.rev-strip{display:flex;gap:8px}
+.rev-strip img{width:104px;height:100%;min-height:460px;object-fit:cover;filter:grayscale(1) brightness(.62);border-radius:14px}
+@media(max-width:1100px){.rev-strip img:nth-child(n+3){display:none}}
+@media(max-width:760px){.rev-strips{display:none}}
+.rev-stage{display:grid;max-width:620px;margin:0 auto;position:relative;z-index:2}
+.rev-card{grid-area:1/1;border-radius:22px;padding:52px 48px 44px;text-align:center;
+  background:linear-gradient(165deg,#5a3d2c,#3c281c 55%,#2c1d15);border:1px solid rgba(224,189,125,.25);
+  box-shadow:0 34px 70px rgba(0,0,0,.55);opacity:0;pointer-events:none;transform:translateY(14px);
+  transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rev-card.is-active{opacity:1;pointer-events:auto;transform:none}
+.rev-card .stars{letter-spacing:.34em;color:var(--ivory)}
+.rev-card blockquote{font-size:1.08rem;line-height:1.75;margin-top:26px;color:#f7efe0;
+  display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rev-card.expanded blockquote{-webkit-line-clamp:unset}
+.read-more{margin-top:28px;background:var(--ivory);color:#241a12;border-radius:999px;padding:13px 34px;
+  font-size:.92rem;font-weight:500;min-height:48px}
+.rev-name{margin-top:26px;font-size:.85rem;letter-spacing:.34em;text-transform:uppercase}
+.rev-src{margin-top:6px;color:var(--muted);font-size:.9rem}
+.rev-controls{display:flex;justify-content:center;gap:18px;margin-top:48px}
+.rd-btn{width:54px;height:54px;border-radius:50%;border:1px solid rgba(244,236,220,.35);color:var(--ivory);
+  font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:border-color .4s,color .4s}
+.rd-btn:hover{border-color:var(--gold);color:var(--gold-soft)}
+.rev-note{text-align:center;color:var(--muted);font-size:.92rem;margin:30px auto 0;max-width:680px;padding:0 20px;line-height:1.8}
+
+/* ===== build your coverage ===== */
+.coverage{position:relative;padding:120px 0 70px;overflow:hidden;background:var(--black)}
+.coverage p.sub{text-align:center;font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.55rem);
+  color:var(--ivory);max-width:760px;margin:26px auto 0;padding:0 20px}
+.coverage p.plan{text-align:center;margin-top:20px;color:var(--muted);font-family:var(--serif);font-style:italic;font-size:1.15rem}
+.coverage p.plan a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:4px}
+.dept-head{display:flex;align-items:baseline;gap:20px;margin:74px 0 30px}
+.dept-head h3{font-size:2.2rem}
+.dept-head::after{content:"";flex:1;height:1px;background:rgba(201,164,92,.25)}
+.dept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dept{position:relative;text-align:left;border:1px solid rgba(201,164,92,.3);background:var(--coal);overflow:hidden;
+  transition:border-color .45s var(--ease);padding:0;width:100%}
+.dept img{width:100%;height:210px;object-fit:cover;filter:brightness(.82);transition:filter .6s var(--ease),transform 1.1s var(--ease)}
+.dept:hover img{filter:brightness(1);transform:scale(1.04)}
+.dept-body{padding:26px 26px 30px}
+.dept .no{font-family:var(--serif);font-style:italic;color:var(--gold-soft)}
+.dept h4{font-family:var(--serif);font-weight:500;font-size:1.75rem;line-height:1.15;margin:6px 0 10px;color:var(--ivory)}
+.dept p{color:var(--muted);font-size:.95rem}
+.dept .pick{margin-top:20px;display:inline-flex;align-items:center;gap:10px;font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--gold-soft)}
+.dept .pick::before{content:"";width:18px;height:18px;border:1px solid var(--gold);display:inline-block}
+.dept[aria-pressed="true"]{border-color:var(--gold)}
+.dept[aria-pressed="true"] .pick::before{background:var(--gold);box-shadow:inset 0 0 0 3px var(--coal)}
+.dept[aria-pressed="true"] .pick{color:var(--ivory)}
+.addons{display:flex;flex-wrap:wrap;gap:12px}
+.addon{border:1px solid rgba(201,164,92,.35);padding:14px 24px;min-height:50px;font-family:var(--serif);
+  font-size:1.08rem;color:var(--ivory);transition:background .4s,color .4s}
+.addon[aria-pressed="true"]{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.receive{margin-top:80px;border:1px solid rgba(201,164,92,.25);padding:52px 48px;position:relative}
+.receive h3{font-size:2.4rem;text-align:center}
+.receive h3 em{font-style:italic;color:var(--gold-soft)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:46px}
+.step .n{font-family:var(--serif);font-style:italic;font-size:2.4rem;color:transparent;-webkit-text-stroke:1px var(--gold);line-height:1}
+.step h4{font-family:var(--serif);font-weight:500;font-size:1.4rem;margin:14px 0 8px}
+.step p{color:var(--muted);font-size:.94rem}
+@media(max-width:980px){.dept-grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.dept-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.receive{padding:40px 26px}}
+/* sticky selection bar */
+.sel-bar{position:sticky;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;
+  margin:56px auto 0;max-width:1180px;border:1px solid var(--gold);background:rgba(16,13,10,.94);backdrop-filter:blur(10px);
+  display:flex;align-items:center;gap:26px;padding:20px 28px;flex-wrap:wrap}
+.sel-info{flex:1;min-width:220px}
+.sel-info b{font-family:var(--serif);font-weight:500;font-size:1.3rem;display:block}
+.sel-info span{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:1.02rem}
+.sel-bar .btn{padding:14px 26px;font-size:.82rem}
+@media(max-width:700px){.sel-bar{gap:14px;padding:16px}.sel-bar .btn{flex:1;padding:13px 10px;font-size:.72rem;letter-spacing:.18em}}
+
+/* ===== footer ===== */
+footer{border-top:1px solid rgba(201,164,92,.2);padding:84px 0 44px;background:#080706}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px}
+.foot-brand{font-family:var(--serif);font-size:2.1rem;line-height:1.1}
+.foot-brand b{color:var(--gold-soft);font-weight:600}
+footer h4{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-soft);font-weight:500;margin-bottom:18px}
+footer p,footer li{color:var(--muted);font-size:.96rem}
+footer ul{list-style:none}footer li{margin-bottom:11px}
+footer a:hover{color:var(--gold-soft)}
+.foot-bottom{margin-top:58px;padding-top:24px;border-top:1px solid rgba(201,164,92,.14);
+  display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;color:var(--faint);font-size:.84rem}
+@media(max-width:920px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+
+.demo-tag{position:fixed;left:16px;z-index:65;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--gold-soft);
+  border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(11,10,9,.75);backdrop-filter:blur(8px)}
+.wa-float{position:fixed;right:20px;z-index:60;display:flex;align-items:center;gap:10px;
+  bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:#1faa55;color:#fff;border-radius:999px;padding:14px 22px 14px 18px;min-height:54px;
+  font-weight:500;font-size:.9rem;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+.wa-float svg{width:24px;height:24px;fill:#fff;flex:none}
+@media(max-width:520px){.wa-float span{display:none}.wa-float{padding:15px;border-radius:50%}.demo-tag{left:12px;font-size:.55rem}}
+
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(5,4,3,.96);display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(920px,100%);max-height:88svh;object-fit:contain;border:1px solid var(--line)}
+.lb-close{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);color:var(--ivory);font-size:1.25rem}
+.lb-cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:0 16px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1px solid var(--line);
+  background:rgba(11,10,9,.6);color:var(--ivory);font-size:1.5rem;z-index:2}
+.lb-prev{left:14px}.lb-next{right:14px}
+
+@media (prefers-reduced-motion: no-preference){
+  .intro h1{animation:focusIn 2.1s var(--ease) both}
+  @keyframes focusIn{0%{filter:blur(22px);opacity:.25;letter-spacing:.04em}55%{filter:blur(6px);opacity:.85}100%{filter:blur(0);opacity:1}}
+  .intro-frame .corners i{animation:cornerIn 1.9s var(--ease) both}
+  @keyframes cornerIn{from{opacity:0}to{opacity:1}}
+  .intro-progress i{animation:prog 2.3s linear both}
+  @keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .intro{animation:introOut .9s var(--ease) 2.55s both}
+  @keyframes introOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+  .hero .kicker,.hero h1,.hero p.lead,.hero-meta{animation:riseIn 1.1s var(--ease) both}
+  .hero .kicker{animation-delay:2.75s}.hero h1{animation-delay:2.9s}.hero p.lead{animation-delay:3.1s}
+  .hero-actions{animation:riseSoft 1.1s var(--ease) 3.28s both}.hero-meta{animation-delay:3.44s}
+  @keyframes riseIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  @keyframes riseSoft{from{opacity:.4;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .js .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+  .js .reveal.in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}.intro{display:none}
+  .gal-slide,.arc figure,.rev-card{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div class="intro silk" id="intro" role="presentation">
+  <p class="intro-brand">TakeOkay Studios</p>
+  <div class="intro-frame">
+    <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h1>Where moments become<br><em>forever.</em></h1>
+  </div>
+  <div class="intro-progress" aria-hidden="true"><i></i></div>
+  <button class="intro-skip" id="introSkip" type="button">Skip</button>
+</div>
+
+<!-- HERO -->
+<header class="hero silk" id="top">
+  <p class="hero-brand">TakeOkay Studios</p>
+  <p class="kicker">Weddings · Portraits · Films</p>
+  <h1>Hold your <em>memories.</em></h1>
+  <p class="lead">TakeOkay studios — wedding photography and videography from Aruppukkottai,
+    holding your day the way it felt, since 2021.</p>
+  <div class="hero-actions">
+    <a class="btn" target="_blank" rel="noopener"
+       href="https://wa.me/918015973383?text=Vanakkam%20TakeOkay%20studios%2C%20I%20want%20to%20reserve%20my%20wedding%20date.%20Please%20share%20package%20details.">Reserve your date</a>
+    <a class="btn" href="#gallery">View gallery</a>
+  </div>
+  <p class="hero-meta"><b>500+</b> weddings &nbsp;·&nbsp; ★★★★★ <b>5.0</b> · 64 Google reviews</p>
+  <p class="scroll-hint">Scroll</p>
+  <div class="arc" id="heroArc" aria-hidden="true"></div>
+</header>
+
+<!-- WHO WE ARE -->
+<section class="about" id="about">
+  <div class="about-photo">
+    <div class="sticky">
+      <img src="assets/outdoor-temple.jpg" alt="Couple in purple traditional attire holding hands at a stone temple pavilion">
+    </div>
+  </div>
+  <div>
+    <article class="chapter silk">
+      <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="num">01 <span>/ 03</span></p>
+      <h2>Who we <em>are</em></h2>
+      <p>TakeOkay studios is a wedding photography and videography studio from
+        Aruppukkottai, Tamil Nadu — a small, friendly team capturing moments across India.</p>
+      <p>We photograph weddings, engagements and pre-wedding stories, and the smaller days too:
+        birthdays, a baby's first months, a family together.</p>
+      <div class="btn-line"><a class="btn" href="#how">Keep reading</a></div>
+    </article>
+    <article class="chapter silk" id="how">
+      <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="num">02 <span>/ 03</span></p>
+      <h2>How we <em>work</em></h2>
+      <p>We keep shoots easy. A few simple directions, a lot of patience, and room for the
+        real moments to happen on their own — a mother's tears, a father's pride,
+        the two of you forgetting the camera is there.</p>
+      <p>So the photographs feel less like poses and more like you.</p>
+      <div class="btn-line"><a class="btn" href="#keep">Keep reading</a></div>
+    </article>
+    <article class="chapter silk" id="keep">
+      <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="num">03 <span>/ 03</span></p>
+      <h2>What you <em>keep</em></h2>
+      <p>Edited photographs and films, and the pieces you can hold: albums, frames and
+        calendars, finished by the studio.</p>
+      <p>Made to last as long as the memories in them.</p>
+      <div class="stats">
+        <div class="stat"><b>500+</b><span>Weddings shot</span></div>
+        <div class="stat"><b>2021</b><span>Studio since</span></div>
+        <div class="stat"><b>5.0 ★</b><span>64 Google reviews</span></div>
+      </div>
+      <div class="btn-line"><a class="btn" target="_blank" rel="noopener"
+        href="https://wa.me/918015973383?text=Vanakkam%20TakeOkay%20studios%2C%20I%20want%20to%20reserve%20my%20wedding%20date.%20Please%20share%20package%20details.">Reserve your date</a></div>
+    </article>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <svg class="arcs" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="rgba(201,164,92,.35)" stroke-width="1">
+      <path d="M-80,900 C240,420 420,120 760,-60"/><path d="M-160,900 C180,400 380,80 700,-80"/>
+      <path d="M1520,900 C1200,420 1020,120 680,-60"/><path d="M1600,900 C1260,400 1060,80 740,-80"/>
+    </g>
+  </svg>
+  <p class="eyebrow reveal">Selected frames</p>
+  <h2 class="reveal" style="margin-top:22px">The <em>gallery</em></h2>
+  <div class="gal-stage" id="galStage" aria-roledescription="carousel" aria-label="Photo gallery"></div>
+  <div class="gal-controls">
+    <button class="sq-btn" id="galPrev" type="button" aria-label="Previous photo">‹</button>
+    <span class="gal-count" id="galCount" aria-live="polite">01 <span>/ 09</span></span>
+    <span class="gal-cat" id="galCat">Hindu Wedding</span>
+    <button class="sq-btn" id="galPause" type="button" aria-label="Pause gallery" aria-pressed="false">❚❚</button>
+    <button class="sq-btn" id="galNext" type="button" aria-label="Next photo">›</button>
+  </div>
+  <p class="gal-note">Scrolls on its own and pauses while you hover. Tap a frame or swipe to move.
+    More stories every week on <a href="https://www.instagram.com/takeokay.studios/" target="_blank" rel="noopener">@takeokay.studios</a></p>
+</section>
+
+<!-- REELS -->
+<section class="reels" id="reels">
+  <div class="wrap">
+    <p class="eyebrow reveal">Wedding videography · Reels</p>
+    <h2 class="reveal" style="margin-top:22px">Films people <em>keep watching</em></h2>
+    <p class="sub reveal">Our most-watched wedding reels from @takeokay.studios. Tap any poster to watch the film.</p>
+    <div class="reel-grid" id="reelGrid"></div>
+    <p class="gal-note">View counts checked on 25 December 2026.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <h2 class="reveal">In their <em>words</em></h2>
+  <p class="rev-rating reveal"><span class="stars">★★★★★</span>5.0 on Google from 64 reviews
+    <a href="https://www.google.com/search?q=TakeOkay+studios+Aruppukkottai+reviews" target="_blank" rel="noopener">See them on Google</a></p>
+  <div class="rev-wrap">
+    <div class="rev-strips" aria-hidden="true">
+      <div class="rev-strip">
+        <img src="assets/bride-portrait.jpg" alt="" loading="lazy">
+        <img src="assets/wedding-bicycle.jpg" alt="" loading="lazy">
+        <img src="assets/beach-couple.jpg" alt="" loading="lazy">
+      </div>
+      <div class="rev-strip">
+        <img src="assets/engagement.jpg" alt="" loading="lazy">
+        <img src="assets/hills-cart.jpg" alt="" loading="lazy">
+        <img src="assets/bus-couple.jpg" alt="" loading="lazy">
+      </div>
+    </div>
+    <div class="rev-stage" id="revStage" aria-roledescription="carousel" aria-label="Google reviews"></div>
+  </div>
+  <div class="rev-controls">
+    <button class="rd-btn" id="revPrev" type="button" aria-label="Previous review">‹</button>
+    <button class="rd-btn" id="revPause" type="button" aria-label="Pause reviews" aria-pressed="false" style="font-size:.8rem">❚❚</button>
+    <button class="rd-btn" id="revNext" type="button" aria-label="Next review">›</button>
+  </div>
+  <p class="rev-note">Scrolls on its own and pauses while you hover. Drag or use the arrow keys to move.<br>
+    Five-star reviews from our couples and families on Google.
+    Photographs are TakeOkay studios' own work and do not show the reviewers.</p>
+</section>
+
+<!-- BUILD YOUR COVERAGE -->
+<section class="coverage" id="services">
+  <div class="wrap">
+    <p class="eyebrow reveal">Services</p>
+    <h2 class="reveal" style="margin-top:22px">Build your <em>coverage</em></h2>
+    <p class="sub reveal">Choose what your day needs and send us your selection.
+      Every wedding package includes an album and a pen drive.</p>
+    <p class="plan reveal">Not sure what you need?
+      <a target="_blank" rel="noopener" href="https://wa.me/918015973383?text=Vanakkam%20TakeOkay%20studios%2C%20please%20help%20me%20plan%20my%20wedding%20coverage.">Plan it with us</a></p>
+
+    <div class="dept-head" id="departments"><h3>Departments</h3></div>
+    <div class="dept-grid" id="deptGrid"></div>
+
+    <div class="dept-head"><h3>Add-ons</h3></div>
+    <div class="addons" id="addonRow"></div>
+
+    <div class="receive reveal">
+      <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h3>What you <em>receive</em></h3>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h4>Say vanakkam</h4>
+          <p>Message us on WhatsApp with your date and venue. We'll share packages and check availability.</p></div>
+        <div class="step"><div class="n">02</div><h4>Reserve your date</h4>
+          <p>Confirm with an advance and your date is locked in our calendar — we take limited weddings.</p></div>
+        <div class="step"><div class="n">03</div><h4>Enjoy your day</h4>
+          <p>You celebrate; we quietly cover every ritual and reaction. Gentle guidance when you need it.</p></div>
+        <div class="step"><div class="n">04</div><h4>Hold your memories</h4>
+          <p>Select your favourite frames and receive your premium album, film and soft copies.</p></div>
+      </div>
+    </div>
+
+    <div class="sel-bar" id="selBar">
+      <div class="sel-info">
+        <b id="selTitle">Nothing selected yet</b>
+        <span id="selText">Pick departments to start your quote.</span>
+      </div>
+      <a class="btn" id="planBtn" target="_blank" rel="noopener"
+         href="https://wa.me/918015973383?text=Vanakkam%20TakeOkay%20studios%2C%20please%20help%20me%20plan%20my%20wedding%20coverage.">Plan it with us</a>
+      <a class="btn" href="#departments">Start choosing</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand"><b>TakeOkay</b> studios</p>
+        <p style="margin-top:16px;max-width:300px">Wedding photography and videography
+          from Aruppukkottai, holding memories since 2021.</p>
+      </div>
+      <div>
+        <h4>Call or WhatsApp</h4>
+        <ul>
+          <li><a href="https://wa.me/918015973383" target="_blank" rel="noopener">+91 80159 73383</a></li>
+          <li><a href="tel:+918015973383">Call the studio</a></li>
+          <li><a href="https://www.instagram.com/takeokay.studios/" target="_blank" rel="noopener">Instagram · @takeokay.studios</a></li>
+          <li><a href="https://www.takeokaystudios.com" target="_blank" rel="noopener">www.takeokaystudios.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <p>13/2, East Car Street,<br>Vellaikottai,<br>Aruppukkottai 626101</p>
+      </div>
+      <div>
+        <h4>Studio hours</h4>
+        <ul>
+          <li>Monday – Saturday<br>10:00 AM – 8:00 PM</li>
+          <li>Sunday — Closed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© TakeOkay studios · Aruppukkottai</span>
+      <span>Weddings, portraits &amp; films</span>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-tag">Demo design — not live yet</div>
+
+<a class="wa-float" target="_blank" rel="noopener" aria-label="Chat with TakeOkay studios on WhatsApp"
+   href="https://wa.me/918015973383?text=Vanakkam%20TakeOkay%20studios%2C%20please%20share%20package%20details.">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5.1 2.4 7.2L4.9 28l6-1.5c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.6 0-3.2-.4-4.6-1.3l-.3-.2-3.4.9.9-3.3-.2-.3c-1-1.5-1.5-3.2-1.5-5C6.9 9.9 11 5.9 16 5.9s9.1 4 9.1 9-4.1 9.8-9.1 9.8zm5-7.3c-.3-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/></svg>
+  <span>Chat on WhatsApp</span>
+</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close photo">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  /* data — every photograph is from @takeokay.studios */
+  var GALLERY = [
+    {src:'assets/rule-hindu.jpg',      cat:'Hindu Wedding',  alt:'Newly married Hindu couple in flower garlands, both faces clear and smiling'},
+    {src:'assets/rule-christian.jpg',  cat:'Christian Wedding', alt:'Christian wedding couple centred before the altar, cross and stained glass in symmetry'},
+    {src:'assets/rule-beach.jpg',      cat:'Outdoor',        alt:'Man lifting his laughing partner on the beach in a joyful diagonal motion'},
+    {src:'assets/rule-engagement.jpg', cat:'Engagement',     alt:'Ring moment inside a pink floral arch frame'},
+    {src:'assets/rule-temple.jpg',     cat:'Pre-Wedding',    alt:'Couple walking between temple pillars, leading lines drawing the eye to them'},
+    {src:'assets/rule-maternity.jpg',  cat:'Maternity',      alt:'Mother-to-be in a purple gown with her husband, both faces clear'},
+    {src:'assets/rule-birthday.jpg',   cat:'Birthday Shoot', alt:'Birthday toddler sitting on a bright red toy car holding a red balloon, face fully visible'},
+    {src:'assets/rule-babyshower.jpg', cat:'Baby Shower',    alt:'Parents-to-be in purple against orange drapes'},
+    {src:'assets/rule-bw.jpg',         cat:'Candid',         alt:'Black and white silhouette of a couple holding a ring between them'}
+  ];
+  var REELS = [
+    {src:'assets/reel-1.jpg', views:'591,513', url:'https://www.instagram.com/reel/DgXZYsfvhaI/', alt:'Poster of the groom in wedding attire celebrating with his friends and family'},
+    {src:'assets/reel-2.jpg', views:'42,753',  url:'https://www.instagram.com/reel/DgUzFPOyx5O/', alt:'Poster of family members in silk sarees at a wedding celebration'},
+    {src:'assets/reel-3.jpg', views:'33,723',  url:'https://www.instagram.com/reel/DgFeWiwu4ch/', alt:'Poster of a wedding couple in garlands posing with a bicycle under a banyan tree'},
+    {src:'assets/reel-4.jpg', views:'27,663',  url:'https://www.instagram.com/reel/Dfzg9Kfh3Cq/', alt:'Poster of a wedding couple smiling together at the door of a green bus'},
+    {src:'assets/reel-5.jpg', views:'12,847',  url:'https://www.instagram.com/reel/DhIiqVKpOFE/', alt:'Poster of a bride in a purple saree smiling over her shoulder'}
+  ];
+  var REVIEWS = [
+    {name:'vijaya durga', text:'Really loved the photography. The pictures are so beautiful, natural and perfectly captured. Your creativity, patience and attention to detail made every moment special. Highly recommended for anyone looking for the best photography experience!'},
+    {name:'Raji Selvakumar', text:'We had a wonderful experience with our wedding photographer! The photos and videos captured our special day so beautifully. Thank you for capturing our beautiful memories that we will cherish forever! Highly recommended.'},
+    {name:'Yuvaraj M', text:'Absolute magic behind the lens from start to finish. Every picture and detail was nailed effortlessly. If you want shots that actually make you stop scrolling, this is the team. Frame-worthy memories I will be obsessing over forever.'},
+    {name:'Abirami M', text:'Absolutely loved the experience! Beautiful setup, friendly team and amazing photography. They made our little one first birthday photoshoot so special. Every picture is perfect and beyond our expectations. Highly recommended!'},
+    {name:'saranya raj', text:'The best affordable photographer in and around Aruppukottai. We booked for our engagement and wedding.'},
+    {name:'Hemalatha', text:'The photos came out beautifully, with excellent quality and creativity. Very friendly team. Highly recommended.'}
+  ];
+  var DEPTS = [
+    {name:'Wedding Photography', img:'assets/wedding-garland.jpg', pos:'center 12%', alt:'Newly married couple in wedding garlands, the groom raising his hand in celebration',
+     text:'Complete coverage of your wedding day — traditional rituals with respect, candid emotions with heart, delivered as a premium printed album.'},
+    {name:'Candid & Wedding Films', img:'assets/candid-couple.jpg', pos:'center 20%', alt:'Candid moment — the groom holding the bride close as she smiles with her eyes closed',
+     text:'Unposed photographs and cinematic films that replay your day exactly as it felt — voices, vows, laughter and all.'},
+    {name:'Pre-Wedding & Engagement', img:'assets/engaged-couple.jpg', pos:'center 16%', alt:'Engaged couple in traditional attire smiling together for a portrait',
+     text:'A relaxed shoot before the big day — your story, your favourite places, frames made for invitations and walls alike.'},
+    {name:'Portraits & Events', img:'assets/portrait-kid.jpg', pos:'center 24%', alt:'Toddler dressed as little Murugan holding a vel beside a peacock for a themed portrait',
+     text:'Family portraits, themed kids\u2019 shoots and celebrations of every kind — with the same care as our weddings.'},
+    {name:'Birthday Photography', img:'assets/birthday.jpg', pos:'center 42%', alt:'Birthday baby in a pink frock being fed cake by her mother, balloons and family around her',
+     text:'First birthdays and every birthday after — the cake, the balloons, and your little one\u2019s expressions through it all.'},
+    {name:'Maternity & Baby Shower', img:'assets/maternity.jpg', pos:'center 24%', alt:'Mother-to-be in a black dress laughing with her husband in a sunflower field',
+     text:'The glow, the bump, the waiting — maternity shoots and baby shower (valaikappu) coverage for this chapter.'}
+  ];
+  var ADDONS = ['Drone coverage','Outdoor session','Extra album','Photo frame','Couple calendar','Same-day teaser','LED screen','Live streaming'];
+
+  /* intro */
+  var intro = document.getElementById('intro');
+  if (intro) {
+    if (reduceMotion) intro.remove();
+    else {
+      var dismiss = function(){ intro.style.animation='none'; intro.classList.add('gone');
+        setTimeout(function(){ if (intro.parentNode) intro.remove(); }, 850); };
+      document.getElementById('introSkip').addEventListener('click', dismiss);
+      setTimeout(function(){ if (intro.parentNode) intro.remove(); }, 3600);
+    }
+  }
+
+  /* reveals */
+  var revealEls = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* generic slow auto-advance, pauses on hover / touch / focus / off-screen */
+  function autoAdvance(stage, interval, advance){
+    var st = {user:false, hold:false, on:false, timer:null, resume:null};
+    function start(){ clearInterval(st.timer); if (reduceMotion) return;
+      st.timer = setInterval(function(){
+        if (st.on && !st.user && !st.hold && !document.hidden) advance();
+      }, interval); }
+    stage.addEventListener('pointerenter', function(){ st.hold = true; clearTimeout(st.resume); });
+    stage.addEventListener('pointerleave', function(){ st.hold = false; });
+    stage.addEventListener('touchstart', function(){ st.hold = true; clearTimeout(st.resume); }, {passive:true});
+    stage.addEventListener('touchend', function(){ st.resume = setTimeout(function(){ st.hold=false; }, 3000); }, {passive:true});
+    stage.addEventListener('focusin', function(){ st.hold = true; });
+    stage.addEventListener('focusout', function(){ st.resume = setTimeout(function(){ st.hold=false; }, 3000); });
+    if ('IntersectionObserver' in window)
+      new IntersectionObserver(function(es){ st.on = es[0].isIntersecting; }, {threshold:.18}).observe(stage);
+    else st.on = true;
+    start();
+    return {
+      poke:function(){ st.hold = true; clearTimeout(st.resume);
+        st.resume = setTimeout(function(){ st.hold=false; }, 4500); start(); },
+      toggle:function(btn){ st.user = !st.user;
+        btn.textContent = st.user ? '▶' : '❚❚';
+        btn.setAttribute('aria-pressed', st.user ? 'true' : 'false');
+        btn.setAttribute('aria-label', st.user ? 'Play' : 'Pause'); }
+    };
+  }
+  function swipe(el, fn){
+    var x = null;
+    el.addEventListener('touchstart', function(e){ x = e.changedTouches[0].clientX; }, {passive:true});
+    el.addEventListener('touchend', function(e){
+      if (x === null) return; var dx = e.changedTouches[0].clientX - x; x = null;
+      if (Math.abs(dx) > 44) fn(dx < 0 ? 1 : -1);
+    }, {passive:true});
+  }
+
+  /* hero arc — centre in colour, neighbours curved away in black & white */
+  var arc = document.getElementById('heroArc'), arcCur = 0;
+  var arcFigs = GALLERY.map(function(g){
+    var f = document.createElement('figure');
+    var im = document.createElement('img'); im.src = g.src; im.alt = ''; im.loading = 'lazy';
+    f.appendChild(im); arc.appendChild(f); return f;
+  });
+  function renderArc(){
+    var n = GALLERY.length;
+    arcFigs.forEach(function(f, i){
+      var off = ((i - arcCur) % n + n) % n; if (off > n/2) off -= n;
+      var a = Math.abs(off);
+      f.style.transform = 'translateX(calc(-50% + ' + (off * 62) + '%)) translateY(' + (a*a*9) + 'px) rotateY(' + (off * -22) + 'deg) scale(' + (1 - a*.09) + ')';
+      f.style.filter = off === 0 ? 'none' : 'grayscale(1) brightness(.5)';
+      f.style.opacity = a > 3 ? '0' : '1';
+      f.style.zIndex = String(10 - a);
+    });
+  }
+  renderArc();
+  if (!reduceMotion) setInterval(function(){
+    if (!document.hidden && scrollY < innerHeight) { arcCur = (arcCur + 1) % GALLERY.length; renderArc(); }
+  }, 4200);
+
+  /* lightbox */
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'),
+      lbCap = document.getElementById('lbCap'), lbIndex = 0;
+  function showLb(i){
+    lbIndex = ((i % GALLERY.length) + GALLERY.length) % GALLERY.length;
+    lbImg.src = GALLERY[lbIndex].src; lbImg.alt = GALLERY[lbIndex].alt;
+    lbCap.textContent = GALLERY[lbIndex].cat + '  ·  ' + pad(lbIndex+1) + ' / ' + pad(GALLERY.length);
+  }
+  function openLb(i){ showLb(i); lb.classList.add('open'); document.getElementById('lbClose').focus(); }
+  function closeLb(){ lb.classList.remove('open'); lbImg.removeAttribute('src'); }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', function(){ showLb(lbIndex-1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ showLb(lbIndex+1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+  addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft') showLb(lbIndex-1);
+    else if (e.key === 'ArrowRight') showLb(lbIndex+1);
+  });
+
+  /* gallery strip */
+  var stage = document.getElementById('galStage'), galCur = 0;
+  var galSlides = GALLERY.map(function(g, i){
+    var f = document.createElement('figure');
+    f.className = 'gal-slide'; f.tabIndex = 0; f.setAttribute('role','button');
+    f.setAttribute('aria-label', g.cat + ' — activate to view larger');
+    var im = document.createElement('img'); im.src = g.src; im.alt = g.alt;
+    if (i > 0) im.loading = 'lazy';
+    f.appendChild(im); stage.appendChild(f); return f;
+  });
+  var galCount = document.getElementById('galCount'), galCat = document.getElementById('galCat');
+  function renderGal(){
+    var n = GALLERY.length;
+    galSlides.forEach(function(f, i){
+      var off = ((i - galCur) % n + n) % n; if (off > n/2) off -= n;
+      var a = Math.abs(off);
+      f.style.transform = 'translate(-50%,-50%) translateX(calc(var(--step) * ' + off + ')) scale(' + (off === 0 ? 1 : .76) + ')';
+      f.style.filter = off === 0 ? 'none' : 'grayscale(1) brightness(.55)';
+      f.style.opacity = a > 3 ? '0' : '1';
+      f.style.zIndex = String(10 - a);
+      f.style.pointerEvents = a > 3 ? 'none' : 'auto';
+      f.setAttribute('aria-hidden', off === 0 ? 'false' : 'true');
+    });
+    galCount.innerHTML = pad(galCur+1) + ' <span>/ ' + pad(n) + '</span>';
+    galCat.textContent = GALLERY[galCur].cat;
+  }
+  function goGal(i){ galCur = ((i % GALLERY.length) + GALLERY.length) % GALLERY.length; renderGal(); }
+  var galAuto = autoAdvance(stage, 4600, function(){ goGal(galCur+1); });
+  galSlides.forEach(function(f, i){
+    function act(){ if (i === galCur) openLb(i); else { goGal(i); galAuto.poke(); } }
+    f.addEventListener('click', act);
+    f.addEventListener('keydown', function(e){ if (e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
+  });
+  swipe(stage, function(d){ goGal(galCur+d); galAuto.poke(); });
+  document.getElementById('galPrev').addEventListener('click', function(){ goGal(galCur-1); galAuto.poke(); });
+  document.getElementById('galNext').addEventListener('click', function(){ goGal(galCur+1); galAuto.poke(); });
+  var galPause = document.getElementById('galPause');
+  if (reduceMotion) galPause.style.display = 'none';
+  galPause.addEventListener('click', function(){ galAuto.toggle(galPause); });
+  renderGal();
+
+  /* reels */
+  var reelGrid = document.getElementById('reelGrid');
+  REELS.forEach(function(r, i){
+    var a = document.createElement('a');
+    a.className = 'reel-card reveal'; a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+    a.style.setProperty('--d', (i*.12)+'s');
+    a.setAttribute('aria-label', 'Watch this wedding reel on Instagram — ' + r.views + ' views');
+    a.innerHTML = '<img src="' + r.src + '" alt="' + r.alt + '" loading="lazy">' +
+      '<span class="reel-rank">No. ' + (i+1) + '</span><span class="reel-play" aria-hidden="true"></span>' +
+      '<span class="reel-meta"><span class="reel-views"><b>' + r.views + '</b> views</span>' +
+      '<span class="reel-sub">Watch on Instagram</span></span>';
+    reelGrid.appendChild(a);
+  });
+  if (!reduceMotion && 'IntersectionObserver' in window)
+    reelGrid.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  else reelGrid.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+
+  /* reviews */
+  var revStage = document.getElementById('revStage'), revCur = 0;
+  var revCards = REVIEWS.map(function(r){
+    var d = document.createElement('article'); d.className = 'rev-card';
+    d.innerHTML = '<div class="stars" aria-label="Five stars">★★★★★</div>' +
+      '<blockquote>\u201C' + r.text + '\u201D</blockquote>' +
+      '<button class="read-more" type="button">Read more</button>' +
+      '<p class="rev-name">' + r.name + '</p><p class="rev-src">on Google</p>';
+    var btn = d.querySelector('.read-more');
+    btn.addEventListener('click', function(){
+      var open = d.classList.toggle('expanded');
+      btn.textContent = open ? 'Read less' : 'Read more';
+    });
+    revStage.appendChild(d); return d;
+  });
+  function renderRev(){
+    revCards.forEach(function(c, i){
+      c.classList.toggle('is-active', i === revCur);
+      c.setAttribute('aria-hidden', i === revCur ? 'false' : 'true');
+    });
+  }
+  function goRev(i){ revCur = ((i % REVIEWS.length) + REVIEWS.length) % REVIEWS.length; renderRev(); }
+  var revAuto = autoAdvance(revStage, 5600, function(){ goRev(revCur+1); });
+  swipe(revStage, function(d){ goRev(revCur+d); revAuto.poke(); });
+  document.getElementById('revPrev').addEventListener('click', function(){ goRev(revCur-1); revAuto.poke(); });
+  document.getElementById('revNext').addEventListener('click', function(){ goRev(revCur+1); revAuto.poke(); });
+  var revPause = document.getElementById('revPause');
+  if (reduceMotion) revPause.style.display = 'none';
+  revPause.addEventListener('click', function(){ revAuto.toggle(revPause); });
+  revStage.tabIndex = 0;
+  revStage.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft'){ goRev(revCur-1); revAuto.poke(); }
+    else if (e.key === 'ArrowRight'){ goRev(revCur+1); revAuto.poke(); }
+  });
+  renderRev();
+
+  /* build your coverage */
+  var selected = {};
+  var deptGrid = document.getElementById('deptGrid');
+  DEPTS.forEach(function(d, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'dept reveal'; b.setAttribute('aria-pressed','false');
+    b.style.setProperty('--d', (i%3*.12)+'s');
+    b.innerHTML = '<img src="' + d.img + '" alt="' + d.alt + '" loading="lazy" style="object-position:' + d.pos + '">' +
+      '<span class="dept-body" style="display:block"><span class="no">No. ' + pad(i+1) + '</span>' +
+      '<h4>' + d.name + '</h4><p>' + d.text + '</p>' +
+      '<span class="pick">Add to my coverage</span></span>';
+    b.addEventListener('click', function(){ togglePick(b, d.name); });
+    deptGrid.appendChild(b);
+  });
+  var addonRow = document.getElementById('addonRow');
+  ADDONS.forEach(function(name){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'addon'; b.textContent = name; b.setAttribute('aria-pressed','false');
+    b.addEventListener('click', function(){ togglePick(b, name); });
+    addonRow.appendChild(b);
+  });
+  if (!reduceMotion && 'IntersectionObserver' in window)
+    deptGrid.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  else deptGrid.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+
+  var selTitle = document.getElementById('selTitle'), selText = document.getElementById('selText'),
+      planBtn = document.getElementById('planBtn');
+  function togglePick(btn, name){
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) selected[name] = true; else delete selected[name];
+    var pick = btn.querySelector('.pick');
+    if (pick) pick.textContent = on ? 'Added — tap to remove' : 'Add to my coverage';
+    var list = Object.keys(selected);
+    if (!list.length) {
+      selTitle.textContent = 'Nothing selected yet';
+      selText.textContent = 'Pick departments to start your quote.';
+      planBtn.textContent = 'Plan it with us';
+      planBtn.href = 'https://wa.me/918015973383?text=' + encodeURIComponent('Vanakkam TakeOkay studios, please help me plan my wedding coverage.');
+    } else {
+      selTitle.textContent = list.length + (list.length === 1 ? ' item' : ' items') + ' selected';
+      selText.textContent = list.join(' · ');
+      planBtn.textContent = 'Send my selection';
+      planBtn.href = 'https://wa.me/918015973383?text=' + encodeURIComponent(
+        'Vanakkam TakeOkay studios, I built my coverage on your website: ' + list.join(', ') +
+        '. Please share package details for my date.');
+    }
+  }
+})();
+</script>
+</body>
+</html>
