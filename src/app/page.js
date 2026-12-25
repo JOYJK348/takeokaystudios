@@ -126,7 +126,7 @@ export default function Home() {   const [lightbox, setLightbox] = useState(null
         <h2 className="reveal">Beautiful Wedding <em>Stories.</em></h2>
         <p className="lead reveal">Every picture holds a beautiful memory — crafted by our wedding photographers and videographers in Aruppukkottai.</p>
         <div className="gallery">{gallery.map(([image, alt], i) => (
-          <figure className="reveal" key={image} role="button" tabIndex={0} aria-label={`View photo: ${alt}`} onClick={() => setLightbox(i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setLightbox(i); } }} style={{transitionDelay: `${(i % 5) * 110}ms`}}><img src={`/images/${image}`} alt={alt} loading="lazy"/></figure>
+          <figure className="reveal" key={image} role="button" tabIndex={0} aria-label={`View photo: ${alt}`} onClick={() => setLightbox(i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setLightbox(i); } }} style={{transitionDelay: `${(i % 5) * 110}ms`}}><img src={`/images/${image}`} alt={alt} loading="eager"/></figure>
         ))}</div>
       </section>
       <section id="reviews" className="reviews">
