@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import Image from "next/image";
 
 const gallery = [
   ["rule-hindu.jpg", "Hindu wedding photography by Take Okay Studios"], ["rule-christian.jpg", "Christian wedding photography by Take Okay Studios"], ["rule-beach.jpg", "Beach pre-wedding photography by Take Okay Studios"], ["rule-engagement.jpg", "Engagement photography by Take Okay Studios"], ["rule-temple.jpg", "Temple wedding photography by Take Okay Studios"], ["rule-maternity.jpg", "Maternity photography by Take Okay Studios"], ["rule-birthday.jpg", "Birthday photography with red car by Take Okay Studios"], ["rule-babyshower.jpg", "Baby shower photography by Take Okay Studios"], ["rule-bw.jpg", "Black and white wedding photography by Take Okay Studios"],
@@ -118,7 +118,7 @@ export default function Home() {   const [lightbox, setLightbox] = useState(null
         <div className="eyebrow reveal">What We Do</div>
         <h2 className="reveal">Wedding Photography<br/>&amp; <em>Videography First.</em></h2>
         <div className="grid">{services.map(([title, text, image, href], i) => (
-          <article className="card reveal" key={title} style={{transitionDelay: `${i * 110}ms`}}><img src={`/images/${image}`} alt={`${title} by Take Okay Studios in Aruppukkottai`}/><div><h3>{title}</h3><p>{text}</p><a href={href}>ENQUIRE NOW →</a></div></article>
+          <article className="card reveal" key={title} style={{transitionDelay: `${i * 110}ms`}}><Image src={`/images/${image}`} alt={`${title} by Take Okay Studios in Aruppukkottai`} width={720} height={540} sizes="(max-width:760px) 90vw, 400px" quality={72} loading="lazy" /><div><h3>{title}</h3><p>{text}</p><a href={href}>ENQUIRE NOW →</a></div></article>
         ))}</div>
       </section>
       <section id="gallery">
@@ -126,7 +126,7 @@ export default function Home() {   const [lightbox, setLightbox] = useState(null
         <h2 className="reveal">Beautiful Wedding <em>Stories.</em></h2>
         <p className="lead reveal">Every picture holds a beautiful memory — crafted by our wedding photographers and videographers in Aruppukkottai.</p>
         <div className="gallery">{gallery.map(([image, alt], i) => (
-          <figure className="reveal" key={image} role="button" tabIndex={0} aria-label={`View photo: ${alt}`} onClick={() => setLightbox(i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setLightbox(i); } }} style={{transitionDelay: `${(i % 5) * 110}ms`}}><img src={`/images/${image}`} alt={alt} loading="eager"/></figure>
+          <figure className="reveal" key={image} role="button" tabIndex={0} aria-label={`View photo: ${alt}`} onClick={() => setLightbox(i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setLightbox(i); } }} style={{transitionDelay: `${(i % 5) * 110}ms`}}><Image src={`/images/${image}`} alt={alt} width={720} height={900} sizes="(max-width:760px) 80vw, 400px" quality={72} priority={i === 0} loading={i === 0 ? "eager" : "lazy"} /></figure>
         ))}</div>
       </section>
       <section id="reviews" className="reviews">
