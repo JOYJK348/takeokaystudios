@@ -107,7 +107,7 @@ export default function Home() {
         <h1>Moments<br/>That Last<br/><em>Forever.</em></h1>
         <p>Wedding photography and videography in Aruppukkottai and Virudhunagar District. Every photograph tells a story — let us make yours unforgettable.</p>
         <div className="buttons"><a className="btn" href="#services">Explore Our Services</a><a className="ghost" href="#gallery">View Gallery</a></div>
-        <div className="rating">★★★★★ 5.0 · 62 Google reviews</div>
+        <div className="rating">★★★★★ 5.0 · 63 Google reviews</div>
       </div></header>
       <section id="about" className="reveal">
         <div className="eyebrow">About Take Okay</div>
@@ -132,7 +132,7 @@ export default function Home() {
       <section id="reviews" className="reviews">
         <div className="eyebrow reveal">Client Experiences</div>
         <h2 className="reveal">What Our Clients <em>Say.</em></h2>
-        <p className="lead reveal"><span className="stars">★★★★★</span><br/>5.0 from 62 Google reviews. Real experiences. Genuine happiness. Beautiful memories.</p>
+        <p className="lead reveal"><span className="stars">★★★★★</span><br/>5.0 from 63 Google reviews. Real experiences. Genuine happiness. Beautiful memories.</p>
         <div className="grid">{reviews.map(([name, text], i) => (
           <article className="review reveal" key={name} style={{transitionDelay: `${i * 140}ms`}}><div className="stars">★★★★★</div><p>{text}</p><h3>{name}</h3><p>✓ Google Review</p></article>
         ))}</div>
