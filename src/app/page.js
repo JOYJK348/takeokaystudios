@@ -40,7 +40,7 @@ export default function Home() {   const [lightbox, setLightbox] = useState(null
     const cards = document.querySelectorAll(".tos .review");
     const cycle = (list, i) => list.forEach((el, n) => el.classList.toggle("active", n === i));
     cycle(figs, 0); cycle(cards, 0);
-    const track = document.querySelector(".tos .gallery"); const gTimer = setInterval(() => { gi = (gi + 1) % figs.length; cycle(figs, gi); if (track && figs[gi]) track.scrollTo({ left: figs[gi].offsetLeft - track.offsetLeft - 24, behavior: "smooth" }); }, 3400);
+    const track = document.querySelector(".tos .gallery"); const gTimer = setInterval(() => { gi = (gi + 1) % figs.length; cycle(figs, gi); if (track && figs[gi]) track.scrollTo({ left: gi * (figs[0].offsetWidth + 18), behavior: "smooth" }); }, 3400);
     const rTimer = setInterval(() => { ri = (ri + 1) % cards.length; cycle(cards, ri); }, 3800);
     return () => { io.disconnect(); clearTimeout(safety); clearInterval(gTimer); clearInterval(rTimer); };
   }, []);
