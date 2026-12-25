@@ -1,784 +1,110 @@
-"use client";
-
-import { useState } from "react";
-import Image from "next/image";
-
-import {
-  Camera,
-  Heart,
-  Sparkles,
-  Images,
-  Phone,
-  MapPin,
-  Clock,
-  ArrowUpRight,
-  X,
-  Menu,
-  Mail,
-} from "lucide-react";
-
-import Reveal from "./Reveal";
+const gallery = [
+  ["hero-vow.jpg", "Wedding vows captured by Take Okay Studios"],
+  ["wedding-garland.jpg", "Traditional wedding garland ceremony in Aruppukkottai"],
+  ["bride-portrait.jpg", "Bridal portrait by Take Okay Studios"],
+  ["traditional-couple.jpg", "Traditional wedding couple portrait"],
+  ["prewedding-beach.jpg", "Pre-wedding beach photoshoot"],
+  ["wedding-bicycle.jpg", "Creative wedding couple photoshoot"],
+  ["engagement.jpg", "Engagement photography by Take Okay Studios"],
+  ["bus-couple.jpg", "Candid couple photography"],
+  ["outdoor-temple.jpg", "Outdoor temple wedding photography"],
+  ["babyshower.jpg", "Baby shower photography by Take Okay Studios"],
+];
 
 const services = [
-  {
-    icon: Heart,
-    title: "Wedding Photography",
-    description:
-      "Premier wedding photography in Aruppukkottai, capturing every sacred ritual and emotion of your special day across Virudhunagar District.",
-    image: "/images/services/wedding.webp",
-    alt: "Best wedding photography in Aruppukkottai by Take Okay Studios",
-  },
-  {
-    icon: Sparkles,
-    title: "Pre-Wedding Shoots",
-    description:
-      "Creative and romantic pre-wedding shoots in Aruppukkottai and scenic locations across Tamil Nadu before your big day.",
-    image: "/images/services/prewedding.webp",
-    alt: "Romantic pre-wedding shoots in Aruppukkottai by Take Okay Studios",
-  },
-  {
-    icon: Camera,
-    title: "Candid Photography",
-    description:
-      "Authentic candid photography in Aruppukkottai—real moments, genuine emotions, and natural memories crafted to last.",
-    image: "/images/services/candid.webp",
-    alt: "Candid photography in Aruppukkottai by Take Okay Studios",
-  },
-  {
-    icon: Images,
-    title: "Events & Portraits",
-    description:
-      "Professional events & portraits photography in Aruppukkottai and Virudhunagar District for engagements, receptions, and family milestones.",
-    image: "/images/services/events.webp",
-    alt: "Events and portraits photography in Aruppukkottai by Take Okay Studios",
-  },
+  ["Wedding Photography", "Sacred rituals, candid emotions and timeless portraits from your wedding day in Aruppukkottai and across Virudhunagar District.", "wedding-garland.jpg", "/wedding-photography-aruppukkottai"],
+  ["Wedding Videography", "Cinematic wedding films that let you relive the vows, laughter and celebrations, frame by beautiful frame.", "hero-vow.jpg", "#contact"],
+  ["Pre-Wedding Shoots", "Romantic, creative pre-wedding stories in scenic locations across Tamil Nadu.", "prewedding-beach.jpg", "/pre-wedding-photography-aruppukkottai"],
+  ["Candid Photography", "Real moments and genuine emotions, captured naturally as your celebration unfolds.", "bus-couple.jpg", "/candid-photography-aruppukkottai"],
+  ["Engagement", "Elegant engagement photography that marks the beginning of your forever.", "engagement.jpg", "#contact"],
+  ["Baby Shower & Events", "Warm, joyful coverage for baby showers, family celebrations and special events.", "babyshower.jpg", "#contact"],
 ];
 
 const reviews = [
-  {
-    initial: "U",
-    name: "Uva",
-    details: "Local Guide · 17 reviews · 7 photos",
-    date: "2 years ago",
-    message:
-      "Photographer Jaya Murugan really helped us walk through starting from the package details to album delivery. Was calm and composed in his work. Thanks for the awesome work 🤙",
-  },
-  {
-    initial: "V",
-    name: "vignesh",
-    details: "3 reviews",
-    date: "1 year ago",
-    message:
-      "Fantastic photographers, they do creative shoots well, personally I experienced the best studio in our home Town Aruppukkottai was TakeOkay studios. 👌 👍",
-  },
-  {
-    initial: "R",
-    name: "Raja Raja",
-    details: "1 review",
-    date: "2 years ago",
-    message:
-      "I'm so satisfied with my engagement album, nenga than en wedding ku photography pannanum",
-  },
+  ["Uva", "Photographer Jaya Murugan really helped us walk through everything, from the package details to album design."],
+  ["vignesh", "Fantastic photographers, they do creative shoots well. Personally, I experienced the best studio."],
+  ["Raja Raja", "I am so satisfied with my engagement album."],
 ];
 
-const GOOGLE_REVIEWS_URL =
-  "https://search.google.com/local/writereview?placeid=ChIJzW11RwAxATsR0Vo2QFGLcio";
-
 export default function Home() {
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isSending, setIsSending] = useState(false);
-  const [formMessage, setFormMessage] = useState("");
-
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    shootType: "Wedding Photography",
-    eventDate: "",
-    location: "",
-    message: "",
-  });
-
-  const openEnquiryForm = () => {
-    setFormMessage("");
-    setIsFormOpen(true);
-  };
-
-  const closeEnquiryForm = () => {
-    if (isSending) return;
-    setIsFormOpen(false);
-    setFormMessage("");
-  };
-
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-
-    setFormData((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-
-    setIsSending(true);
-    setFormMessage("");
-
-    try {
-      const response = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || "Unable to send enquiry.");
-      }
-
-      setFormMessage("Your enquiry has been sent successfully!");
-
-      setFormData({
-        name: "",
-        phone: "",
-        shootType: "Wedding Photography",
-        eventDate: "",
-        location: "",
-        message: "",
-      });
-    } catch (error) {
-      setFormMessage(
-        error.message || "Something went wrong. Please try again."
-      );
-    } finally {
-      setIsSending(false);
-    }
-  };
-
   return (
-    <main>
-      {/* NAVBAR */}
-      <nav className="navbar" aria-label="Main navigation">
-        <a href="#" className="logo">
-          <Camera size={20} />
-          <span>
-            TAKE OKAY
-            <small>STUDIOS</small>
-          </span>
-        </a>
-
-        <div className="nav-links">
-          <a href="#">Home</a>
-          <a href="#about">About</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#services">Services</a>
-          <a href="#reviews">Reviews</a>
-          <a href="#contact">Contact</a>
-        </div>
-
-        <div className="nav-actions">
-          <button
-            type="button"
-            className="nav-button"
-            onClick={openEnquiryForm}
-          >
-            Let's Talk
-          </button>
-
-          <button
-            type="button"
-            className="mobile-menu-toggle"
-            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={isMobileMenuOpen}
-          >
-            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
+    <main className="tos">
+      <style jsx global>{`
+        .tos{background:#0d0b09;color:#f5efe6;font-family:Georgia,'Times New Roman',serif;margin:0}
+        .tos *{box-sizing:border-box}.tos a{color:inherit;text-decoration:none}
+        .nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 5vw;background:rgba(13,11,9,.94);border-bottom:1px solid #3a2f22}
+        .brand{letter-spacing:.28em;font-size:15px;color:#d8b36a;text-align:center}.brand small{display:block;letter-spacing:.5em;font-size:10px;margin-top:4px}
+        .links{display:flex;gap:28px;font-family:Arial,sans-serif;font-size:14px}.cta{background:#d8b36a;color:#171208!important;padding:12px 22px;font-family:Arial,sans-serif;font-weight:700}
+        .hero{min-height:88vh;display:flex;align-items:center;padding:80px 5vw;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.45),rgba(0,0,0,.08)),url('/images/hero-vow.jpg') center/cover}
+        .eyebrow{letter-spacing:.35em;color:#d8b36a;font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase}
+        h1{font-size:clamp(52px,8vw,104px);line-height:.98;font-weight:400;margin:22px 0}h1 em,h2 em{color:#d8b36a}
+        .hero p{font-family:Arial,sans-serif;font-size:19px;line-height:1.7;max-width:620px;color:#eee5d5}
+        .buttons{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px;font-family:Arial,sans-serif}.btn{background:#d8b36a;color:#171208!important;padding:16px 28px;font-weight:700}.ghost{border:1px solid #d8b36a;padding:16px 28px}
+        .rating{margin-top:34px;font-family:Arial,sans-serif;color:#f3d48a;font-size:18px}
+        section{padding:90px 5vw}h2{font-size:clamp(38px,5vw,64px);font-weight:400;line-height:1.08;margin:16px 0 20px}
+        .lead{font-family:Arial,sans-serif;line-height:1.8;color:#d9cfbd;max-width:760px;font-size:17px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;margin-top:44px}
+        .card{background:#171310;border:1px solid #33291d;overflow:hidden}.card img{width:100%;height:290px;object-fit:cover;display:block}
+        .card div{padding:26px}.card h3{font-size:28px;font-weight:400;margin:0 0 12px}.card p{font-family:Arial,sans-serif;line-height:1.7;color:#d9cfbd}.card a{color:#d8b36a;font-family:Arial,sans-serif;letter-spacing:.12em;font-size:13px}
+        .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:44px}
+        .gallery figure{margin:0;overflow:hidden;background:#171310}.gallery img{width:100%;height:340px;object-fit:cover;display:block;transition:transform .5s}.gallery figure:hover img{transform:scale(1.05)}
+        .reviews{background:#171310}.stars{color:#d8b36a;font-size:24px;letter-spacing:4px}
+        .review{background:#0d0b09;border:1px solid #33291d;padding:30px}.review p{font-family:Arial,sans-serif;line-height:1.8;color:#e8ddcb}.review h3{color:#d8b36a;font-weight:400}
+        .contact{text-align:center;background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.78)),url('/images/traditional-couple.jpg') center/cover}
+        .contact p{font-family:Arial,sans-serif;line-height:1.9;color:#eee5d5}
+        @media(max-width:760px){.links{display:none}.hero{min-height:76vh}section{padding:64px 6vw}}
+      `}</style>
+      <nav className="nav">
+        <a className="brand" href="/">TAKE OKAY<small>STUDIOS</small></a>
+        <div className="links"><a href="/">Home</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+        <a className="cta" href="#contact">Let&apos;s Talk</a>
       </nav>
-
-      {/* MOBILE APP NAV DRAWER */}
-      {isMobileMenuOpen && (
-        <div className="mobile-nav-drawer">
-          <a href="#" onClick={() => setIsMobileMenuOpen(false)}>Home</a>
-          <a href="#about" onClick={() => setIsMobileMenuOpen(false)}>About</a>
-          <a href="#gallery" onClick={() => setIsMobileMenuOpen(false)}>Gallery</a>
-          <a href="#services" onClick={() => setIsMobileMenuOpen(false)}>Services</a>
-          <a href="#reviews" onClick={() => setIsMobileMenuOpen(false)}>Reviews</a>
-          <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>Contact</a>
-          <button
-            type="button"
-            className="mobile-nav-cta"
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              openEnquiryForm();
-            }}
-          >
-            Let's Talk
-          </button>
-        </div>
-      )}
-
-      {/* HERO */}
-      <section className="hero">
-        <div className="hero-overlay"></div>
-
-        <div className="hero-content">
-          <p className="eyebrow">
-            TAKE OKAY STUDIOS · ARUPPUKKOTTAI
-          </p>
-
-          <h1>
-            Moments
-            <br />
-            That Last
-            <br />
-            <em>Forever.</em>
-          </h1>
-
-          <p className="hero-description">
-            Premier Wedding &amp; Candid Photography in Aruppukkottai and Virudhunagar District.
-            <br />
-            Every photograph tells a story—let us make yours unforgettable.
-          </p>
-
-          <div className="hero-actions">
-            <a href="#services" className="gold-button">
-              Explore Our Services <ArrowUpRight size={16} />
-            </a>
-
-            <a href="#about" className="text-button">
-              Discover Our Story
-            </a>
-          </div>
-        </div>
-
-        <div className="hero-bottom">
-          <span>EST. WITH PASSION</span>
-          <span>CAPTURING LOVE & MEMORIES</span>
+      <header className="hero"><div>
+        <div className="eyebrow">Take Okay Studios · Aruppukkottai</div>
+        <h1>Moments<br/>That Last<br/><em>Forever.</em></h1>
+        <p>Wedding photography and videography in Aruppukkottai and Virudhunagar District. Every photograph tells a story — let us make yours unforgettable.</p>
+        <div className="buttons"><a className="btn" href="#services">Explore Our Services</a><a className="ghost" href="#gallery">View Gallery</a></div>
+        <div className="rating">★★★★★ 5.0 · 62 Google reviews</div>
+      </div></header>
+      <section id="about">
+        <div className="eyebrow">About Take Okay</div>
+        <h2>Turning Moments Into <em>Memories.</em></h2>
+        <p className="lead">At Take Okay Studios in Aruppukkottai, every moment deserves a story. From traditional weddings and cinematic films to candid celebrations and pre-wedding shoots, we capture love and memories across Aruppukkottai, Virudhunagar and Madurai.</p>
+      </section>
+      <section id="services">
+        <div className="eyebrow">What We Do</div>
+        <h2>Wedding Photography<br/>&amp; <em>Videography First.</em></h2>
+        <div className="grid">{services.map(([title, text, image, href]) => (
+          <article className="card" key={title}><img src={`/images/${image}`} alt={`${title} by Take Okay Studios in Aruppukkottai`}/><div><h3>{title}</h3><p>{text}</p><a href={href}>ENQUIRE NOW →</a></div></article>
+        ))}</div>
+      </section>
+      <section id="gallery">
+        <div className="eyebrow">Our Recent Work</div>
+        <h2>Beautiful Wedding <em>Stories.</em></h2>
+        <p className="lead">Every picture holds a beautiful memory — crafted by our wedding photographers and videographers in Aruppukkottai.</p>
+        <div className="gallery">{gallery.map(([image, alt]) => (
+          <figure key={image}><img src={`/images/${image}`} alt={alt} loading="lazy"/></figure>
+        ))}</div>
+      </section>
+      <section id="reviews" className="reviews">
+        <div className="eyebrow">Client Experiences</div>
+        <h2>What Our Clients <em>Say.</em></h2>
+        <p className="lead"><span className="stars">★★★★★</span><br/>5.0 from 62 Google reviews. Real experiences. Genuine happiness. Beautiful memories.</p>
+        <div className="grid">{reviews.map(([name, text]) => (
+          <article className="review" key={name}><div className="stars">★★★★★</div><p>{text}</p><h3>{name}</h3><p>✓ Google Review</p></article>
+        ))}</div>
+      </section>
+      <section id="contact" className="contact">
+        <div className="eyebrow">Let&apos;s Create Something Beautiful</div>
+        <h2>Your story deserves<br/>to be <em>remembered.</em></h2>
+        <p>Planning a wedding, pre-wedding shoot or special event in Aruppukkottai or Virudhunagar District?</p>
+        <p>13/2 East Car Street, Vellaikottai, Aruppukkottai, Tamil Nadu 626101<br/>Mon – Sat · 10 AM – 8 PM · Sunday closed</p>
+        <div className="buttons" style={{justifyContent:"center"}}>
+          <a className="btn" href="tel:+918015973383">Call +91 80159 73383</a>
+          <a className="ghost" href="https://wa.me/918015973383">Chat on WhatsApp</a>
+          <a className="ghost" href="mailto:takeokaystudios.apk@gmail.com">Email Us</a>
         </div>
       </section>
-
-      {/* ABOUT */}
-      <section className="about-section" id="about">
-        <Reveal direction="left">
-          <div className="about-image">
-            <Image
-              src="/images/wedding/about-wedding.webp"
-              alt="Best wedding photography in Aruppukkottai by Take Okay Studios"
-              width={900}
-              height={600}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              quality={80}
-              priority
-              decoding="async"
-            />
-
-            <span className="image-caption">
-              CAPTURING LOVE · TAKE OKAY STUDIOS
-            </span>
-          </div>
-        </Reveal>
-
-        <Reveal direction="up">
-          <div className="about-content">
-            <div className="section-label">
-              <span></span>
-              ABOUT TAKE OKAY
-            </div>
-
-            <p className="small-heading">
-              EVERY MOMENT DESERVES A STORY
-            </p>
-
-            <h2>
-              Turning Moments
-              <br />
-              Into <em>Memories.</em>
-            </h2>
-
-            <p className="about-description">
-              At Take Okay Studios in Aruppukkottai, we believe every moment is
-              worth remembering. Serving couples and families across
-              Virudhunagar District, we capture genuine emotions, beautiful
-              celebrations, and unforgettable stories through our lens.
-            </p>
-
-            <p className="about-description">
-              From traditional wedding photography in Aruppukkottai to modern
-              candid photography, pre-wedding shoots, and events &amp; portraits,
-              our goal is to turn your precious moments into memories you can
-              cherish forever.
-            </p>
-
-            <a href="#services" className="outline-button">
-              DISCOVER OUR SERVICES <ArrowUpRight size={16} />
-            </a>
-
-            <p className="about-signature">
-              <span>✦</span> CAPTURING STORIES, ONE FRAME AT A TIME
-            </p>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* GALLERY */}
-      <Reveal direction="up">
-        <section className="gallery-section" id="gallery">
-          <div className="section-label centered">
-            <span></span>
-            OUR RECENT WORK
-            <span></span>
-          </div>
-
-          <h2>
-            Beautiful Wedding <em>Stories.</em>
-          </h2>
-
-          <p className="gallery-description">
-            Every picture holds a beautiful memory—crafted by our wedding and candid photographers in Aruppukkottai.
-          </p>
-
-          <div className="gallery-grid">
-            <div className="gallery-item">
-              <Image
-                src="/images/wedding/wedding-1.webp"
-                alt="Traditional wedding photography in Aruppukkottai by Take Okay Studios"
-                width={700}
-                height={900}
-                sizes="(max-width: 768px) 100vw, 33vw"
-                quality={80}
-                loading="eager"
-                decoding="async"
-              />
-              <div className="gallery-overlay">
-                <span>01</span>
-                <h3>Wedding Moments</h3>
-              </div>
-            </div>
-
-            <div className="gallery-item">
-              <Image
-                src="/images/wedding/wedding-2.webp"
-                alt="Candid wedding photography in Aruppukkottai by Take Okay Studios"
-                width={700}
-                height={900}
-                sizes="(max-width: 768px) 100vw, 33vw"
-                quality={80}
-                loading="eager"
-                decoding="async"
-              />
-              <div className="gallery-overlay">
-                <span>02</span>
-                <h3>Beautiful Emotions</h3>
-              </div>
-            </div>
-
-            <div className="gallery-item">
-              <Image
-                src="/images/wedding/wedding-3.webp"
-                alt="Wedding couple portrait in Virudhunagar District by Take Okay Studios"
-                width={700}
-                height={900}
-                sizes="(max-width: 768px) 100vw, 33vw"
-                quality={80}
-                loading="eager"
-                decoding="async"
-              />
-              <div className="gallery-overlay">
-                <span>03</span>
-                <h3>Forever Memories</h3>
-              </div>
-            </div>
-          </div>
-        </section>
-      </Reveal>
-
-      {/* SERVICES */}
-      <section className="services-section" id="services">
-        <div className="section-label centered">
-          <span></span>
-          WHAT WE DO
-          <span></span>
-        </div>
-
-        <h2>
-          Our Creative <em>Services.</em>
-        </h2>
-
-        <div className="services-grid">
-          {services.map((service) => {
-            const Icon = service.icon;
-
-            return (
-              <div className="service-card" key={service.title}>
-                <Image
-                  src={service.image}
-                  alt={service.alt}
-                  width={600}
-                  height={400}
-                  sizes="(max-width: 768px) 100vw, 25vw"
-                  quality={80}
-                  loading="eager"
-                  decoding="async"
-                  className="service-image"
-                />
-
-                <Icon size={30} className="service-icon" />
-
-                <h3>{service.title}</h3>
-
-                <p>{service.description}</p>
-
-                <button
-                  type="button"
-                  className="enquire-button"
-                  onClick={() => {
-                    setFormData((previous) => ({
-                      ...previous,
-                      shootType: service.title,
-                    }));
-                    openEnquiryForm();
-                  }}
-                >
-                  ENQUIRE NOW <ArrowUpRight size={14} />
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* GOOGLE REVIEWS */}
-      <section className="reviews-section" id="reviews">
-        <div className="section-label centered">
-          <span></span>
-          CLIENT EXPERIENCES
-          <span></span>
-        </div>
-
-        <h2>
-          What Our Clients <em>Say.</em>
-        </h2>
-
-        <p className="reviews-description">
-          Real experiences. Genuine happiness. Beautiful memories.
-        </p>
-
-        <div className="reviews-rating">
-          <strong>★★★★★</strong>
-          <span>Google Customer Reviews</span>
-        </div>
-
-        <div className="reviews-grid">
-          {reviews.map((review, index) => (
-            <div className="review-card" key={index}>
-              <div className="review-top">
-                <div className="review-avatar">
-                  {review.initial}
-                </div>
-
-                <div>
-                  <h3>{review.name}</h3>
-                  <span>{review.details}</span>
-                </div>
-              </div>
-
-              {/* Modified for correct alignment */}
-              <div className="review-stars-wrapper">
-                <div className="review-stars">★★★★★</div>
-                <span className="review-date">
-                  {review.date}
-                </span>
-              </div>
-
-              <p>{review.message}</p>
-
-              <div className="review-verified">
-                <span>✓</span> Google Review
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <a
-          href={GOOGLE_REVIEWS_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="google-reviews-button"
-        >
-          Read All Google Reviews <ArrowUpRight size={16} />
-        </a>
-      </section>
-
-      {/* CONTACT CTA */}
-      <section className="contact-section" id="contact">
-        <p className="section-label centered">
-          LET'S CREATE SOMETHING BEAUTIFUL
-        </p>
-
-        <h2>
-          Your story deserves
-          <br />
-          to be <em>remembered.</em>
-        </h2>
-
-        <p>
-          Planning a wedding, pre-wedding shoot, or special event in Aruppukkottai or Virudhunagar District? Let's make it unforgettable.
-        </p>
-
-        <button
-          type="button"
-          className="gold-button"
-          onClick={openEnquiryForm}
-        >
-          Book Your Photography <ArrowUpRight size={16} />
-        </button>
-
-        <div className="contact-details">
-          <span>
-            <MapPin size={14} /> 13/2 East Car Street, Vellaikottai, Aruppukkottai, Tamil Nadu 626101
-          </span>
-
-          <span>
-            <Phone size={14} /> +91 80159 73383
-          </span>
-
-          <span>
-            <Clock size={14} /> Mon – Sat · 10 AM – 8 PM, Sunday closed
-          </span>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="footer">
-        <a href="#" className="logo">
-          <Camera size={18} />
-          <span>
-            TAKE OKAY
-            <small>STUDIOS</small>
-          </span>
-        </a>
-
-        <div className="footer-links">
-          <a
-            href="mailto:takeokaystudios.apk@gmail.com"
-            className="footer-link"
-            title="Email us"
-          >
-            <Mail size={16} />
-            <span>takeokaystudios.apk@gmail.com</span>
-          </a>
-
-          <a
-            href="tel:+918015973383"
-            className="footer-link"
-            title="Call us"
-          >
-            <Phone size={16} />
-            <span>+91 80159 73383</span>
-          </a>
-
-          <a
-            href="https://www.instagram.com/takeokay.studios/"
-            target="_blank"
-            rel="noreferrer"
-            className="footer-link"
-            title="Follow us on Instagram"
-          >
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg"
-              alt="Instagram"
-              width={18}
-              height={18}
-              className="social-logo-img"
-            />
-            <span>@takeokay.studios</span></a><a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noreferrer" className="footer-link" title="Review us on Google"><span>Review us on Google</span>
-          </a>
-        </div>
-
-        <p>© 2026 TAKE OKAY STUDIOS. ALL RIGHTS RESERVED.</p>
-      </footer>
-
-      {/* WHATSAPP FLOATING ICON */}
-      <a
-        href="https://wa.me/918015973383"
-        target="_blank"
-        rel="noreferrer"
-        className="whatsapp-float"
-        title="Chat on WhatsApp"
-        aria-label="Chat on WhatsApp"
-      >
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
-          alt="WhatsApp"
-          width={36}
-          height={36}
-          className="whatsapp-logo-img"
-        />
-      </a>
-
-      {/* ENQUIRY POPUP */}
-      {isFormOpen && (
-        <div
-          className="enquiry-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              closeEnquiryForm();
-            }
-          }}
-        >
-          <div
-            className="enquiry-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="enquiry-title"
-          >
-            <div className="enquiry-header">
-              <div>
-                <h2 id="enquiry-title">
-                  Photography Enquiry
-                </h2>
-
-                <p>
-                  Fill in your details and let's plan your shoot.
-                </p>
-              </div>
-
-              <button
-                type="button"
-                className="enquiry-close"
-                onClick={closeEnquiryForm}
-                aria-label="Close enquiry form"
-                disabled={isSending}
-              >
-                <X size={22} />
-              </button>
-            </div>
-
-            <form
-              className="enquiry-form"
-              onSubmit={handleSubmit}
-            >
-              <label>
-                Name <span>*</span>
-
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Enter your name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                />
-              </label>
-
-              <label>
-                Mobile or WhatsApp Number <span>*</span>
-
-                <input
-                  type="tel"
-                  name="phone"
-                  placeholder="Enter your phone number"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  pattern="[0-9+\s()-]{7,18}"
-                  title="Please enter a valid phone number."
-                  required
-                />
-              </label>
-
-              <label>
-                Photoshoot Type <span>*</span>
-
-                <select
-                  name="shootType"
-                  value={formData.shootType}
-                  onChange={handleChange}
-                  required
-                >
-                  <option>Wedding Photography</option>
-                  <option>Pre-Wedding Shoots</option>
-                  <option>Candid Photography</option>
-                  <option>Portrait Photography</option>
-                  <option>Events Photography</option>
-                  <option>Other Photography Enquiry</option>
-                </select>
-              </label>
-
-              <div className="enquiry-two-columns">
-                <label>
-                  Event Date
-
-                  <input
-                    type="date"
-                    name="eventDate"
-                    value={formData.eventDate}
-                    onChange={handleChange}
-                  />
-                </label>
-
-                <label>
-                  Event Location
-
-                  <input
-                    type="text"
-                    name="location"
-                    placeholder="Enter location"
-                    value={formData.location}
-                    onChange={handleChange}
-                  />
-                </label>
-              </div>
-
-              <label>
-                Message <small>(Optional)</small>
-
-                <textarea
-                  name="message"
-                  rows="3"
-                  placeholder="Tell us about your photography requirements..."
-                  value={formData.message}
-                  onChange={handleChange}
-                />
-              </label>
-
-              {formMessage && (
-                <p
-                  className={
-                    formMessage.includes("successfully")
-                      ? "enquiry-success"
-                      : "enquiry-error"
-                  }
-                  role="status"
-                >
-                  {formMessage}
-                </p>
-              )}
-
-              {/* Submit Button (Aligned) */}
-              <button
-                type="submit"
-                className="enquiry-submit"
-                disabled={isSending}
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-              >
-                {isSending ? "Sending..." : "Send Enquiry"}
-                {!isSending && <ArrowUpRight size={18} style={{ marginTop: '-2px' }} />}
-              </button>
-
-              <p className="enquiry-note">
-                Your details will only be used to contact you about
-                your enquiry.
-              </p>
-            </form>
-          </div>
-        </div>
-      )}
     </main>
   );
 }
