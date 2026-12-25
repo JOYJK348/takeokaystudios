@@ -1,4 +1,6 @@
 "use client";
+import { useEffect } from "react";
+
 const gallery = [
   ["hero-vow.jpg", "Wedding vows captured by Take Okay Studios"],
   ["wedding-garland.jpg", "Traditional wedding garland ceremony in Aruppukkottai"],
@@ -11,7 +13,6 @@ const gallery = [
   ["outdoor-temple.jpg", "Outdoor temple wedding photography"],
   ["babyshower.jpg", "Baby shower photography by Take Okay Studios"],
 ];
-
 const services = [
   ["Wedding Photography", "Sacred rituals, candid emotions and timeless portraits from your wedding day in Aruppukkottai and across Virudhunagar District.", "wedding-garland.jpg", "/wedding-photography-aruppukkottai"],
   ["Wedding Videography", "Cinematic wedding films that let you relive the vows, laughter and celebrations, frame by beautiful frame.", "hero-vow.jpg", "#contact"],
@@ -20,7 +21,6 @@ const services = [
   ["Engagement", "Elegant engagement photography that marks the beginning of your forever.", "engagement.jpg", "#contact"],
   ["Baby Shower & Events", "Warm, joyful coverage for baby showers, family celebrations and special events.", "babyshower.jpg", "#contact"],
 ];
-
 const reviews = [
   ["Uva", "Photographer Jaya Murugan really helped us walk through everything, from the package details to album design."],
   ["vignesh", "Fantastic photographers, they do creative shoots well. Personally, I experienced the best studio."],
@@ -28,74 +28,116 @@ const reviews = [
 ];
 
 export default function Home() {
+  useEffect(() => {
+    const items = document.querySelectorAll(".tos .reveal");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    items.forEach((el) => io.observe(el));
+    const safety = setTimeout(() => items.forEach((el) => el.classList.add("in")), 4500);
+    let gi = 0, ri = 0;
+    const figs = document.querySelectorAll(".tos .gallery figure");
+    const cards = document.querySelectorAll(".tos .review");
+    const cycle = (list, i) => list.forEach((el, n) => el.classList.toggle("active", n === i));
+    cycle(figs, 0); cycle(cards, 0);
+    const gTimer = setInterval(() => { gi = (gi + 1) % figs.length; cycle(figs, gi); }, 3200);
+    const rTimer = setInterval(() => { ri = (ri + 1) % cards.length; cycle(cards, ri); }, 3800);
+    return () => { io.disconnect(); clearTimeout(safety); clearInterval(gTimer); clearInterval(rTimer); };
+  }, []);
+
   return (
     <main className="tos">
       <style>{`
-        .tos{background:#0d0b09;color:#f5efe6;font-family:Georgia,'Times New Roman',serif;margin:0}
+        .tos{background:#0d0b09;color:#f5efe6;font-family:Georgia,'Times New Roman',serif;margin:0;overflow-x:hidden}
         .tos *{box-sizing:border-box}.tos a{color:inherit;text-decoration:none}
-        .nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 5vw;background:rgba(13,11,9,.94);border-bottom:1px solid #3a2f22}
+        @keyframes spinSlow{to{transform:rotate(360deg)}}
+        @keyframes spinRev{to{transform:rotate(-360deg)}}
+        @keyframes introOut{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+        @keyframes apertureOpen{0%{transform:rotate(0deg) scale(.35);opacity:0}35%{opacity:1}100%{transform:rotate(140deg) scale(1.25);opacity:.95}}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+        @keyframes kenburns{0%{transform:scale(1)}100%{transform:scale(1.12) translate(-1.5%,1.5%)}}
+        @keyframes heroZoom{0%{background-size:112%}100%{background-size:128%}}
+        @keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+        .intro{position:fixed;inset:0;z-index:100;background:#070605;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;pointer-events:none;animation:introOut 3s ease .2s forwards}
+        .aperture{width:190px;height:190px;border-radius:50%;border:2px solid #d8b36a;background:conic-gradient(from 0deg,#171208 0 42deg,#d8b36a 42deg 48deg,#171208 48deg 102deg,#d8b36a 102deg 108deg,#171208 108deg 162deg,#d8b36a 162deg 168deg,#171208 168deg 222deg,#d8b36a 222deg 228deg,#171208 228deg 282deg,#d8b36a 282deg 288deg,#171208 288deg 342deg,#d8b36a 342deg 348deg,#171208 348deg 360deg);box-shadow:0 0 70px rgba(216,179,106,.35),inset 0 0 0 34px #070605;animation:apertureOpen 2.4s cubic-bezier(.22,1,.36,1) forwards}
+        .intro p{letter-spacing:.55em;color:#d8b36a;font-family:Arial,sans-serif;font-size:13px;margin:0;animation:fadeUp 1.2s ease .5s both}
+        .nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 5vw;background:rgba(13,11,9,.94);border-bottom:1px solid #3a2f22;animation:fadeUp 1.1s ease 1.4s both}
         .brand{letter-spacing:.28em;font-size:15px;color:#d8b36a;text-align:center}.brand small{display:block;letter-spacing:.5em;font-size:10px;margin-top:4px}
         .links{display:flex;gap:28px;font-family:Arial,sans-serif;font-size:14px}.cta{background:#d8b36a;color:#171208!important;padding:12px 22px;font-family:Arial,sans-serif;font-weight:700}
-        .hero{min-height:88vh;display:flex;align-items:center;padding:80px 5vw;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.45),rgba(0,0,0,.08)),url('/images/hero-vow.jpg') center/cover}
+        .hero{position:relative;min-height:88vh;display:flex;align-items:center;padding:80px 5vw;overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.48),rgba(0,0,0,.12)),url('/images/hero-vow.jpg') center/cover;animation:heroZoom 18s ease-in-out infinite alternate}
+        .ring{position:absolute;right:6vw;top:50%;width:min(38vw,470px);aspect-ratio:1;margin-top:min(-19vw,-235px);border:1px dashed rgba(216,179,106,.75);border-radius:50%;animation:spinSlow 46s linear infinite;pointer-events:none}
+        .ring:before{content:'';position:absolute;inset:9%;border:1px solid rgba(216,179,106,.4);border-radius:50%;animation:spinRev 34s linear infinite}
+        .ring:after{content:'✦';position:absolute;top:-14px;left:50%;color:#d8b36a;font-size:26px}
+        .hero-inner{position:relative;z-index:2}.hero-inner>*{animation:fadeUp 1.25s cubic-bezier(.22,1,.36,1) both}
+        .hero-inner>*:nth-child(1){animation-delay:1.55s}.hero-inner>*:nth-child(2){animation-delay:1.8s}.hero-inner>*:nth-child(3){animation-delay:2.05s}.hero-inner>*:nth-child(4){animation-delay:2.3s}.hero-inner>*:nth-child(5){animation-delay:2.55s}
         .eyebrow{letter-spacing:.35em;color:#d8b36a;font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase}
         h1{font-size:clamp(52px,8vw,104px);line-height:.98;font-weight:400;margin:22px 0}h1 em,h2 em{color:#d8b36a}
         .hero p{font-family:Arial,sans-serif;font-size:19px;line-height:1.7;max-width:620px;color:#eee5d5}
-        .buttons{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px;font-family:Arial,sans-serif}.btn{background:#d8b36a;color:#171208!important;padding:16px 28px;font-weight:700}.ghost{border:1px solid #d8b36a;padding:16px 28px}
+        .buttons{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px;font-family:Arial,sans-serif}.btn{background:linear-gradient(110deg,#d8b36a,#f3d48a,#d8b36a);background-size:200% auto;animation:shimmer 5s linear infinite;color:#171208!important;padding:16px 28px;font-weight:700}.ghost{border:1px solid #d8b36a;padding:16px 28px}
         .rating{margin-top:34px;font-family:Arial,sans-serif;color:#f3d48a;font-size:18px}
         section{padding:90px 5vw}h2{font-size:clamp(38px,5vw,64px);font-weight:400;line-height:1.08;margin:16px 0 20px}
         .lead{font-family:Arial,sans-serif;line-height:1.8;color:#d9cfbd;max-width:760px;font-size:17px}
+        .reveal{opacity:0;transform:translateY(46px);transition:opacity 1.15s cubic-bezier(.22,1,.36,1),transform 1.15s cubic-bezier(.22,1,.36,1)}
+        .reveal.in{opacity:1;transform:none}
         .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;margin-top:44px}
-        .card{background:#171310;border:1px solid #33291d;overflow:hidden}.card img{width:100%;height:290px;object-fit:cover;display:block}
+        .card{background:#171310;border:1px solid #33291d;overflow:hidden}.card img{width:100%;height:290px;object-fit:cover;display:block;animation:kenburns 14s ease-in-out infinite alternate}
         .card div{padding:26px}.card h3{font-size:28px;font-weight:400;margin:0 0 12px}.card p{font-family:Arial,sans-serif;line-height:1.7;color:#d9cfbd}.card a{color:#d8b36a;font-family:Arial,sans-serif;letter-spacing:.12em;font-size:13px}
         .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:44px}
-        .gallery figure{margin:0;overflow:hidden;background:#171310}.gallery img{width:100%;height:340px;object-fit:cover;display:block;transition:transform .5s}.gallery figure:hover img{transform:scale(1.05)}
+        .gallery figure{margin:0;overflow:hidden;background:#171310;border:1px solid transparent;transition:border-color 1s,box-shadow 1s,opacity 1.15s,transform 1.15s}
+        .gallery img{width:100%;height:340px;object-fit:cover;display:block;transition:transform 2.4s cubic-bezier(.22,1,.36,1)}
+        .gallery figure:hover img,.gallery figure.active img{transform:scale(1.1)}
+        .gallery figure.active{border-color:#d8b36a;box-shadow:0 18px 50px rgba(216,179,106,.28)}
         .reviews{background:#171310}.stars{color:#d8b36a;font-size:24px;letter-spacing:4px}
-        .review{background:#0d0b09;border:1px solid #33291d;padding:30px}.review p{font-family:Arial,sans-serif;line-height:1.8;color:#e8ddcb}.review h3{color:#d8b36a;font-weight:400}
+        .review{background:#0d0b09;border:1px solid #33291d;padding:30px;transition:opacity 1.15s,transform 1.15s,border-color 1s,box-shadow 1s}
+        .review.active{border-color:#d8b36a;box-shadow:0 18px 50px rgba(216,179,106,.22)}
+        .review p{font-family:Arial,sans-serif;line-height:1.8;color:#e8ddcb}.review h3{color:#d8b36a;font-weight:400}
         .contact{text-align:center;background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.78)),url('/images/traditional-couple.jpg') center/cover}
         .contact p{font-family:Arial,sans-serif;line-height:1.9;color:#eee5d5}
-        @media(max-width:760px){.links{display:none}.hero{min-height:76vh}section{padding:64px 6vw}}
+        @media(max-width:760px){.links{display:none}.hero{min-height:76vh}.ring{right:-32vw;width:78vw;margin-top:-39vw}section{padding:64px 6vw}}
+        @media(prefers-reduced-motion:reduce){.tos *, .tos *:before, .tos *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
       `}</style>
+      <div className="intro" aria-hidden="true"><div className="aperture"></div><p>TAKE OKAY STUDIOS</p></div>
       <nav className="nav">
         <a className="brand" href="/">TAKE OKAY<small>STUDIOS</small></a>
         <div className="links"><a href="/">Home</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
         <a className="cta" href="#contact">Let&apos;s Talk</a>
       </nav>
-      <header className="hero"><div>
+      <header className="hero"><div className="ring" aria-hidden="true"></div><div className="hero-inner">
         <div className="eyebrow">Take Okay Studios · Aruppukkottai</div>
         <h1>Moments<br/>That Last<br/><em>Forever.</em></h1>
         <p>Wedding photography and videography in Aruppukkottai and Virudhunagar District. Every photograph tells a story — let us make yours unforgettable.</p>
         <div className="buttons"><a className="btn" href="#services">Explore Our Services</a><a className="ghost" href="#gallery">View Gallery</a></div>
         <div className="rating">★★★★★ 5.0 · 62 Google reviews</div>
       </div></header>
-      <section id="about">
+      <section id="about" className="reveal">
         <div className="eyebrow">About Take Okay</div>
         <h2>Turning Moments Into <em>Memories.</em></h2>
         <p className="lead">At Take Okay Studios in Aruppukkottai, every moment deserves a story. From traditional weddings and cinematic films to candid celebrations and pre-wedding shoots, we capture love and memories across Aruppukkottai, Virudhunagar and Madurai.</p>
       </section>
       <section id="services">
-        <div className="eyebrow">What We Do</div>
-        <h2>Wedding Photography<br/>&amp; <em>Videography First.</em></h2>
-        <div className="grid">{services.map(([title, text, image, href]) => (
-          <article className="card" key={title}><img src={`/images/${image}`} alt={`${title} by Take Okay Studios in Aruppukkottai`}/><div><h3>{title}</h3><p>{text}</p><a href={href}>ENQUIRE NOW →</a></div></article>
+        <div className="eyebrow reveal">What We Do</div>
+        <h2 className="reveal">Wedding Photography<br/>&amp; <em>Videography First.</em></h2>
+        <div className="grid">{services.map(([title, text, image, href], i) => (
+          <article className="card reveal" key={title} style={{transitionDelay: `${i * 110}ms`}}><img src={`/images/${image}`} alt={`${title} by Take Okay Studios in Aruppukkottai`}/><div><h3>{title}</h3><p>{text}</p><a href={href}>ENQUIRE NOW →</a></div></article>
         ))}</div>
       </section>
       <section id="gallery">
-        <div className="eyebrow">Our Recent Work</div>
-        <h2>Beautiful Wedding <em>Stories.</em></h2>
-        <p className="lead">Every picture holds a beautiful memory — crafted by our wedding photographers and videographers in Aruppukkottai.</p>
-        <div className="gallery">{gallery.map(([image, alt]) => (
-          <figure key={image}><img src={`/images/${image}`} alt={alt} loading="lazy"/></figure>
+        <div className="eyebrow reveal">Our Recent Work</div>
+        <h2 className="reveal">Beautiful Wedding <em>Stories.</em></h2>
+        <p className="lead reveal">Every picture holds a beautiful memory — crafted by our wedding photographers and videographers in Aruppukkottai.</p>
+        <div className="gallery">{gallery.map(([image, alt], i) => (
+          <figure className="reveal" key={image} style={{transitionDelay: `${(i % 5) * 110}ms`}}><img src={`/images/${image}`} alt={alt} loading="lazy"/></figure>
         ))}</div>
       </section>
       <section id="reviews" className="reviews">
-        <div className="eyebrow">Client Experiences</div>
-        <h2>What Our Clients <em>Say.</em></h2>
-        <p className="lead"><span className="stars">★★★★★</span><br/>5.0 from 62 Google reviews. Real experiences. Genuine happiness. Beautiful memories.</p>
-        <div className="grid">{reviews.map(([name, text]) => (
-          <article className="review" key={name}><div className="stars">★★★★★</div><p>{text}</p><h3>{name}</h3><p>✓ Google Review</p></article>
+        <div className="eyebrow reveal">Client Experiences</div>
+        <h2 className="reveal">What Our Clients <em>Say.</em></h2>
+        <p className="lead reveal"><span className="stars">★★★★★</span><br/>5.0 from 62 Google reviews. Real experiences. Genuine happiness. Beautiful memories.</p>
+        <div className="grid">{reviews.map(([name, text], i) => (
+          <article className="review reveal" key={name} style={{transitionDelay: `${i * 140}ms`}}><div className="stars">★★★★★</div><p>{text}</p><h3>{name}</h3><p>✓ Google Review</p></article>
         ))}</div>
       </section>
-      <section id="contact" className="contact">
+      <section id="contact" className="contact reveal">
         <div className="eyebrow">Let&apos;s Create Something Beautiful</div>
         <h2>Your story deserves<br/>to be <em>remembered.</em></h2>
         <p>Planning a wedding, pre-wedding shoot or special event in Aruppukkottai or Virudhunagar District?</p>
