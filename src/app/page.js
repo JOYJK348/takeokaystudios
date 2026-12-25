@@ -2,16 +2,16 @@
 import { useEffect, useState } from "react";
 
 const gallery = [
-  ["hero-vow.jpg", "Wedding vows captured by Take Okay Studios"],
-  ["wedding-garland.jpg", "Traditional wedding garland ceremony in Aruppukkottai"],
-  ["bride-portrait.jpg", "Bridal portrait by Take Okay Studios"],
-  ["traditional-couple.jpg", "Traditional wedding couple portrait"],
-  ["prewedding-beach.jpg", "Pre-wedding beach photoshoot"],
-  ["wedding-bicycle.jpg", "Creative wedding couple photoshoot"],
-  ["engagement.jpg", "Engagement photography by Take Okay Studios"],
-  ["bus-couple.jpg", "Candid couple photography"],
-  ["outdoor-temple.jpg", "Outdoor temple wedding photography"],
-  ["babyshower.jpg", "Baby shower photography by Take Okay Studios"],
+  ["rule-hindu.jpg", "Hindu wedding photography by Take Okay Studios"], ["rule-christian.jpg", "Christian wedding photography by Take Okay Studios"], ["rule-beach.jpg", "Beach pre-wedding photography by Take Okay Studios"], ["rule-engagement.jpg", "Engagement photography by Take Okay Studios"], ["rule-temple.jpg", "Temple wedding photography by Take Okay Studios"], ["rule-maternity.jpg", "Maternity photography by Take Okay Studios"], ["rule-birthday.jpg", "Birthday photography with red car by Take Okay Studios"], ["rule-babyshower.jpg", "Baby shower photography by Take Okay Studios"], ["rule-bw.jpg", "Black and white wedding photography by Take Okay Studios"],
+  
+  
+  
+  
+  
+  
+  
+  
+  
 ];
 const services = [
   ["Wedding Photography", "Sacred rituals, candid emotions and timeless portraits from your wedding day in Aruppukkottai and across Virudhunagar District.", "wedding-garland.jpg", "/wedding-photography-aruppukkottai"],
@@ -40,7 +40,7 @@ export default function Home() {   const [lightbox, setLightbox] = useState(null
     const cards = document.querySelectorAll(".tos .review");
     const cycle = (list, i) => list.forEach((el, n) => el.classList.toggle("active", n === i));
     cycle(figs, 0); cycle(cards, 0);
-    const gTimer = setInterval(() => { gi = (gi + 1) % figs.length; cycle(figs, gi); }, 3200);
+    const track = document.querySelector(".tos .gallery"); const gTimer = setInterval(() => { gi = (gi + 1) % figs.length; cycle(figs, gi); if (track && figs[gi]) track.scrollTo({ left: figs[gi].offsetLeft - track.offsetLeft - 24, behavior: "smooth" }); }, 3400);
     const rTimer = setInterval(() => { ri = (ri + 1) % cards.length; cycle(cards, ri); }, 3800);
     return () => { io.disconnect(); clearTimeout(safety); clearInterval(gTimer); clearInterval(rTimer); };
   }, []);
@@ -82,7 +82,7 @@ export default function Home() {   const [lightbox, setLightbox] = useState(null
         .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;margin-top:44px}
         .card{background:#171310;border:1px solid #33291d;overflow:hidden}.card img{width:100%;height:290px;object-fit:cover;display:block;animation:kenburns 14s ease-in-out infinite alternate}
         .card div{padding:26px}.card h3{font-size:28px;font-weight:400;margin:0 0 12px}.card p{font-family:Arial,sans-serif;line-height:1.7;color:#d9cfbd}.card a{color:#d8b36a;font-family:Arial,sans-serif;letter-spacing:.12em;font-size:13px}
-        .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:44px}
+        .gallery{display:flex;gap:18px;margin-top:44px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:thin}.gallery figure{flex:0 0 min(80vw,400px);scroll-snap-align:center}
         .gallery figure{margin:0;overflow:hidden;background:#171310;border:1px solid transparent;transition:border-color 1s,box-shadow 1s,opacity 1.15s,transform 1.15s}
         .gallery img{width:100%;height:340px;object-fit:cover;display:block;transition:transform 2.4s cubic-bezier(.22,1,.36,1)}
         .gallery figure:hover img,.gallery figure.active img{transform:scale(1.1)}
@@ -107,7 +107,7 @@ export default function Home() {   const [lightbox, setLightbox] = useState(null
         <h1>Moments<br/>That Last<br/><em>Forever.</em></h1>
         <p>Wedding photography and videography in Aruppukkottai and Virudhunagar District. Every photograph tells a story — let us make yours unforgettable.</p>
         <div className="buttons"><a className="btn" href="#services">Explore Our Services</a><a className="ghost" href="#gallery">View Gallery</a></div>
-        <div className="rating">★★★★★ 5.0 · 63 Google reviews</div>
+        <div className="rating">★★★★★ 5.0 · 64 Google reviews</div>
       </div></header>
       <section id="about" className="reveal">
         <div className="eyebrow">About Take Okay</div>
@@ -132,7 +132,7 @@ export default function Home() {   const [lightbox, setLightbox] = useState(null
       <section id="reviews" className="reviews">
         <div className="eyebrow reveal">Client Experiences</div>
         <h2 className="reveal">What Our Clients <em>Say.</em></h2>
-        <p className="lead reveal"><span className="stars">★★★★★</span><br/>5.0 from 63 Google reviews. Real experiences. Genuine happiness. Beautiful memories.</p>
+        <p className="lead reveal"><span className="stars">★★★★★</span><br/>5.0 from 64 Google reviews. Real experiences. Genuine happiness. Beautiful memories.</p>
         <div className="grid">{reviews.map(([name, text], i) => (
           <article className="review reveal" key={name} style={{transitionDelay: `${i * 140}ms`}}><div className="stars">★★★★★</div><p>{text}</p><h3>{name}</h3><p>✓ Google Review</p></article>
         ))}</div>
