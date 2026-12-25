@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const gallery = [
   ["hero-vow.jpg", "Wedding vows captured by Take Okay Studios"],
@@ -27,7 +27,7 @@ const reviews = [
   ["Raja Raja", "I am so satisfied with my engagement album."],
 ];
 
-export default function Home() {
+export default function Home() {   const [lightbox, setLightbox] = useState(null);   const closeBox = () => setLightbox(null);   const stepBox = (d) => setLightbox((v) => v === null ? v : (v + d + gallery.length) % gallery.length);   useEffect(() => {     if (lightbox === null) return;     const onKey = (e) => { if (e.key === "Escape") closeBox(); if (e.key === "ArrowRight") stepBox(1); if (e.key === "ArrowLeft") stepBox(-1); };     document.addEventListener("keydown", onKey);     document.body.style.overflow = "hidden";     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };   }, [lightbox]);
   useEffect(() => {
     const items = document.querySelectorAll(".tos .reveal");
     const io = new IntersectionObserver((entries) => {
@@ -58,13 +58,13 @@ export default function Home() {
         @keyframes kenburns{0%{transform:scale(1)}100%{transform:scale(1.12) translate(-1.5%,1.5%)}}
         @keyframes heroZoom{0%{background-size:112%}100%{background-size:128%}}
         @keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
-        .intro{position:fixed;inset:0;z-index:100;background:#070605;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;pointer-events:none;animation:introOut 3s ease .2s forwards}
+        .intro,.intro *{pointer-events:none!important}.intro{position:fixed;inset:0;z-index:100;background:#070605;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;pointer-events:none;animation:introOut 3s ease .2s forwards}
         .aperture{width:190px;height:190px;border-radius:50%;border:2px solid #d8b36a;background:conic-gradient(from 0deg,#171208 0 42deg,#d8b36a 42deg 48deg,#171208 48deg 102deg,#d8b36a 102deg 108deg,#171208 108deg 162deg,#d8b36a 162deg 168deg,#171208 168deg 222deg,#d8b36a 222deg 228deg,#171208 228deg 282deg,#d8b36a 282deg 288deg,#171208 288deg 342deg,#d8b36a 342deg 348deg,#171208 348deg 360deg);box-shadow:0 0 70px rgba(216,179,106,.35),inset 0 0 0 34px #070605;animation:apertureOpen 2.4s cubic-bezier(.22,1,.36,1) forwards}
         .intro p{letter-spacing:.55em;color:#d8b36a;font-family:Arial,sans-serif;font-size:13px;margin:0;animation:fadeUp 1.2s ease .5s both}
         .nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 5vw;background:rgba(13,11,9,.94);border-bottom:1px solid #3a2f22;animation:fadeUp 1.1s ease 1.4s both}
         .brand{letter-spacing:.28em;font-size:15px;color:#d8b36a;text-align:center}.brand small{display:block;letter-spacing:.5em;font-size:10px;margin-top:4px}
         .links{display:flex;gap:28px;font-family:Arial,sans-serif;font-size:14px}.cta{background:#d8b36a;color:#171208!important;padding:12px 22px;font-family:Arial,sans-serif;font-weight:700}
-        .hero{position:relative;min-height:88vh;display:flex;align-items:center;padding:80px 5vw;overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.48),rgba(0,0,0,.12)),url('/images/hero-vow.jpg') center/cover;animation:heroZoom 18s ease-in-out infinite alternate}
+        .hero{position:relative;min-height:88vh;display:flex;align-items:center;padding:80px 5vw;overflow:hidden;background:linear-gradient(90deg,#0d0b09 0%,rgba(13,11,9,.94) 40%,rgba(13,11,9,.25) 68%,rgba(13,11,9,.05) 100%),url('/images/hero-vow.jpg') right center/auto 100% no-repeat #0d0b09}
         .ring{position:absolute;right:6vw;top:50%;width:min(38vw,470px);aspect-ratio:1;margin-top:min(-19vw,-235px);border:1px dashed rgba(216,179,106,.75);border-radius:50%;animation:spinSlow 46s linear infinite;pointer-events:none}
         .ring:before{content:'';position:absolute;inset:9%;border:1px solid rgba(216,179,106,.4);border-radius:50%;animation:spinRev 34s linear infinite}
         .ring:after{content:'✦';position:absolute;top:-14px;left:50%;color:#d8b36a;font-size:26px}
@@ -93,7 +93,7 @@ export default function Home() {
         .review p{font-family:Arial,sans-serif;line-height:1.8;color:#e8ddcb}.review h3{color:#d8b36a;font-weight:400}
         .contact{text-align:center;background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.78)),url('/images/traditional-couple.jpg') center/cover}
         .contact p{font-family:Arial,sans-serif;line-height:1.9;color:#eee5d5}
-        @media(max-width:760px){.links{display:none}.hero{min-height:76vh}.ring{right:-32vw;width:78vw;margin-top:-39vw}section{padding:64px 6vw}}
+        .gallery figure{cursor:zoom-in}.gallery figure:focus{outline:2px solid #d8b36a;outline-offset:3px}.lightbox{position:fixed;inset:0;z-index:200;background:rgba(5,4,3,.96);display:flex;align-items:center;justify-content:center;animation:fadeUp .45s ease both}.lightbox img{max-width:92vw;max-height:88vh;object-fit:contain;border:1px solid #d8b36a;box-shadow:0 30px 90px rgba(0,0,0,.7)}.lightbox button{position:absolute;z-index:2;background:rgba(23,18,8,.9);color:#f3d48a;border:1px solid #d8b36a;width:54px;height:54px;border-radius:50%;font-size:28px;cursor:pointer;display:flex;align-items:center;justify-content:center}.lightbox button:hover{background:#d8b36a;color:#171208}.lb-close{top:22px;right:22px}.lb-prev{left:22px;top:50%;margin-top:-27px}.lb-next{right:22px;top:50%;margin-top:-27px}.lb-count{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#f3d48a;font-family:Arial,sans-serif;letter-spacing:.25em;font-size:13px} @media(max-width:760px){.links{display:none}.hero{min-height:76vh}.ring{right:-32vw;width:78vw;margin-top:-39vw}section{padding:64px 6vw}}
         @media(prefers-reduced-motion:reduce){.tos *, .tos *:before, .tos *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
       `}</style>
       <div className="intro" aria-hidden="true"><div className="aperture"></div><p>TAKE OKAY STUDIOS</p></div>
@@ -126,7 +126,7 @@ export default function Home() {
         <h2 className="reveal">Beautiful Wedding <em>Stories.</em></h2>
         <p className="lead reveal">Every picture holds a beautiful memory — crafted by our wedding photographers and videographers in Aruppukkottai.</p>
         <div className="gallery">{gallery.map(([image, alt], i) => (
-          <figure className="reveal" key={image} style={{transitionDelay: `${(i % 5) * 110}ms`}}><img src={`/images/${image}`} alt={alt} loading="lazy"/></figure>
+          <figure className="reveal" key={image} role="button" tabIndex={0} aria-label={`View photo: ${alt}`} onClick={() => setLightbox(i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setLightbox(i); } }} style={{transitionDelay: `${(i % 5) * 110}ms`}}><img src={`/images/${image}`} alt={alt} loading="lazy"/></figure>
         ))}</div>
       </section>
       <section id="reviews" className="reviews">
@@ -148,6 +148,6 @@ export default function Home() {
           <a className="ghost" href="mailto:takeokaystudios.apk@gmail.com">Email Us</a>
         </div>
       </section>
-    </main>
+    {lightbox !== null && (<div className="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={closeBox}><button type="button" className="lb-close" aria-label="Close photo" onClick={closeBox}>×</button><button type="button" className="lb-prev" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); stepBox(-1); }}>‹</button><img src={`/images/${gallery[lightbox][0]}`} alt={gallery[lightbox][1]} onClick={(e) => e.stopPropagation()} /><button type="button" className="lb-next" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); stepBox(1); }}>›</button><div className="lb-count">{lightbox + 1} / {gallery.length} — {gallery[lightbox][1]}</div></div>)} </main>
   );
 }
