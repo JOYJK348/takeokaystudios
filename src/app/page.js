@@ -1,3 +1,4 @@
+"use client";
 const gallery = [
   ["hero-vow.jpg", "Wedding vows captured by Take Okay Studios"],
   ["wedding-garland.jpg", "Traditional wedding garland ceremony in Aruppukkottai"],
