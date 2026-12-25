@@ -30,7 +30,7 @@ const reviews = [
 export default function Home() {
   return (
     <main className="tos">
-      <style jsx global>{`
+      <style>{`
         .tos{background:#0d0b09;color:#f5efe6;font-family:Georgia,'Times New Roman',serif;margin:0}
         .tos *{box-sizing:border-box}.tos a{color:inherit;text-decoration:none}
         .nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 5vw;background:rgba(13,11,9,.94);border-bottom:1px solid #3a2f22}
