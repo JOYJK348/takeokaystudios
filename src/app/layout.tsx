@@ -377,7 +377,7 @@ const jsonLd = {
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "5.0",
-    reviewCount: "74",
+    reviewCount: "75",
     bestRating: "5",
     worstRating: "1",
   },
